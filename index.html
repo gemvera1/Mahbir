@@ -264,7 +264,20 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
 @media(max-width:420px){#section-urdu .garden-tabs .garden-pill{font-size:.78rem;padding:6px} .garden-action{font-size:.92rem}}
 
     </style>
-</head>
+<style>
+#section-parent [hidden]{display:none!important}
+#section-parent .parent-header{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;flex-wrap:wrap}
+.parent-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.parent-metrics>div{display:flex;flex-direction:column;align-items:center;background:#f4edff;border:2px solid #ded1ff;border-radius:16px;padding:12px 7px}
+.parent-metrics strong{font-size:1.9rem;color:#6a479b;line-height:1.2}.parent-metrics span{font-size:.88rem;font-weight:600}
+.parent-heading{font-size:1.2rem;font-weight:700;text-align:left}
+.parent-form{display:grid;gap:10px;margin:14px auto;max-width:420px;text-align:left}
+.parent-form label{font-weight:600}.parent-form input{padding:12px 14px;border:2px solid #b8a6dc;border-radius:12px;background:white;color:#4b385b;font-size:1.1rem;min-width:0;width:100%;user-select:text}
+.parent-reset{border:2px solid #f9b8b2;border-radius:16px;background:#fff6f4;padding:16px;text-align:left;margin:18px 0}.parent-reset h3{font-size:1.25rem;font-weight:700;color:#9c383d}
+.parent-danger{display:inline-block;background:#b84248;color:white;font-weight:700;border-radius:12px;padding:12px 18px;min-height:46px;margin-top:8px}
+#parent-reset-message{font-weight:600;color:#79383a;margin-top:8px}
+@media(max-width:600px){.parent-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
 <body class="bg-polka min-h-screen flex flex-col pb-24 md:pb-8">
 
     <!-- Confetti Celebration Canvas -->
@@ -407,7 +420,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
                     <p class="text-base font-medium text-cocoa/80 mt-1">Listen to sweet rhymes and kitten stories!</p>
                 </button>
             </div>
-<div class="text-center"><button class="parent-link" onclick="navigateTo('parent');renderGardenProgress()">Grown-up Corner · Practice history</button></div>
+<div class="text-center"><button class="parent-link" onclick="navigateTo('parent')">🔒 Parent Mode · Progress & settings</button></div>
         </section>
 
         <!-- ============================================
@@ -690,9 +703,20 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
 </section>
 <section id="section-parent" class="page-section hidden space-y-4">
   <div class="garden-panel">
-    <h2>Grown-up Corner</h2><p>See Mahbir's practice on this device.</p><div id="garden-progress" class="mt-4 text-left"></div>
+    <div id="parent-lock">
+      <h2>🔒 Parent Mode</h2><p>For grown-ups only. Solve this quick check to open Mahbir's settings.</p>
+      <form id="parent-unlock-form" class="parent-form"><label for="parent-answer" id="parent-question"></label><input id="parent-answer" type="text" inputmode="numeric" autocomplete="off" placeholder="Your answer" required><button class="garden-action" type="submit">Unlock Parent Mode</button></form>
+      <p id="parent-unlock-message" role="status" class="voice-status"></p><button class="garden-action mt-4" onclick="navigateTo('home')">🏡 Back to Garden</button>
+    </div>
+    <div id="parent-dashboard" hidden>
+    <div class="parent-header"><div><h2>Parent Mode</h2><p>Mahbir's learning and practice history</p></div><button class="garden-action" onclick="navigateTo('home')">🔒 Exit Parent Mode</button></div>
+    <div class="parent-metrics"><div><strong id="parent-stars">0</strong><span>Stars earned</span></div><div><strong id="parent-days">0</strong><span>Active days</span></div><div><strong id="parent-completed">0</strong><span>Activities completed</span></div><div><strong id="parent-explored">0</strong><span>Items explored</span></div></div>
+    <h3 class="parent-heading">Recent practice</h3><div id="garden-progress" class="mt-4 text-left"></div>
+    <div class="parent-reset"><h3>Reset learning progress</h3><p>Start fresh by removing all Mahbir stars and practice history saved on this browser. Lessons and Urdu audio will remain available.</p><button class="parent-danger" onclick="openParentReset()">Reset progress</button>
+    <form id="parent-reset-form" class="parent-form" hidden><label for="parent-reset-answer">Type RESET to permanently clear this device's progress.</label><input id="parent-reset-answer" type="text" autocomplete="off" placeholder="RESET" required><div class="garden-actions"><button type="button" class="garden-action" onclick="closeParentReset()">Cancel</button><button type="submit" class="parent-danger">Yes, reset all progress</button></div></form><p id="parent-reset-message" role="status"></p></div>
     <p class="voice-status">Stars and activity history are stored in this browser, not synced across devices. Urdu letter names and many matching words use recorded neural Urdu clips; remaining sounds and stories use available device speech (Hindi or Roman Urdu fallback is approximate). Handwriting practice is not a handwriting accuracy score.</p>
     <p class="voice-status"><strong>Urdu audio credits:</strong> Muhammad Kamal, <a class="underline" href="https://github.com/oyekamal/urdu-reading-course" target="_blank" rel="noopener noreferrer">Urdu Reading Course</a>, original MP3s (unmodified). <a class="underline" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>; non-commercial educational use only. The clip source describes the audio as generated neural Urdu speech, not human recordings.</p><button class="garden-action mt-4" onclick="navigateTo('home')">🏡 Back to Garden</button>
+    </div>
   </div>
 </section>
 
@@ -735,7 +759,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
     <script>
         // --- Global State ---
         let soundEnabled = true;
-        let starCount = parseInt(localStorage.getItem('littleStarCount') || '0', 10);
+        let starCount = Math.max(0,parseInt(localStorage.getItem('mahbirStarCountV2') ?? localStorage.getItem('littleStarCount') ?? '0', 10)||0);
         let currentSection = 'home';
 
         // --- Friendly Web Speech API Helper ---
@@ -769,7 +793,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
 
         // --- Star Jar & Confetti Celebrations ---
         function updateStarDisplay() {
-            localStorage.setItem('littleStarCount', starCount.toString());
+            localStorage.setItem('mahbirStarCountV2', starCount.toString());
             document.getElementById('header-star-count').textContent = starCount;
             document.getElementById('home-star-count').textContent = starCount;
             document.getElementById('modal-star-count').textContent = starCount;
@@ -885,6 +909,8 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
 
         // --- Navigation ---
         function navigateTo(sectionId) {
+            if(sectionId==='parent' && currentSection!=='parent') beginParentMode();
+            if(sectionId!=='parent') lockParentMode();
             stopReading();
             currentSection = sectionId;
             document.querySelectorAll('.page-section').forEach(sec => {
@@ -914,7 +940,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
                 }
             });
 
-            if (sectionId === 'parent') renderGardenProgress();
+            if (sectionId === 'parent' && parentUnlocked) renderGardenProgress();
             if (sectionId === 'draw') {
                 setTimeout(resizeDrawingCanvas, 50);
             }
@@ -1601,13 +1627,41 @@ function initTrace(){
 }
 function finishTrace(){if(traceAwarded){gardenEl('trace-feedback').textContent='Choose another letter or clear to try again.';return;}if(traceStrokes<8){gardenEl('trace-feedback').textContent='Use your finger to trace the shape first!';return;}traceAwarded=true;gardenRecord('Tracing','correct');earnStarAndCelebrate('Lovely practice! ⭐');gardenEl('trace-feedback').textContent='Great practice! Try the next one.';speak('Great tracing practice!');}
 /* Parent view: daily activity, no identifiers or remote data. */
+let parentUnlocked=false,parentChallenge=0;
+function lockParentMode(){
+ parentUnlocked=false;
+ const dashboard=gardenEl('parent-dashboard'), lock=gardenEl('parent-lock');if(!dashboard||!lock)return;
+ dashboard.hidden=true;lock.hidden=false;closeParentReset();
+}
+function beginParentMode(){
+ lockParentMode();const a=12+Math.floor(Math.random()*13),b=3+Math.floor(Math.random()*5);
+ parentChallenge=a*b;gardenEl('parent-question').textContent='What is '+a+' × '+b+'?';
+ gardenEl('parent-answer').value='';gardenEl('parent-unlock-message').textContent='';
+}
+function unlockParentMode(e){
+ e.preventDefault();const answer=gardenEl('parent-answer').value.trim();
+ if(!/^\d+$/.test(answer)||Number(answer)!==parentChallenge){gardenEl('parent-unlock-message').textContent='Not quite. Please try again.';return;}
+ parentUnlocked=true;gardenEl('parent-lock').hidden=true;gardenEl('parent-dashboard').hidden=false;renderGardenProgress();
+}
+function openParentReset(){if(!parentUnlocked)return;gardenEl('parent-reset-form').hidden=false;gardenEl('parent-reset-answer').value='';gardenEl('parent-reset-message').textContent='';gardenEl('parent-reset-answer').focus();}
+function closeParentReset(){const form=gardenEl('parent-reset-form');if(form)form.hidden=true;const answer=gardenEl('parent-reset-answer');if(answer)answer.value='';const msg=gardenEl('parent-reset-message');if(msg)msg.textContent='';}
+function resetParentProgress(e){
+ e.preventDefault();if(!parentUnlocked)return;
+ if(gardenEl('parent-reset-answer').value.trim()!=='RESET'){gardenEl('parent-reset-message').textContent='Please type RESET exactly to confirm.';return;}
+ try{localStorage.setItem('mahbirStarCountV2','0');localStorage.removeItem('mahbirGardenStatsV1');}catch(err){gardenEl('parent-reset-message').textContent='Could not save reset. Try again.';return;}
+ starCount=0;Object.keys(gardenStats).forEach(k=>delete gardenStats[k]);updateStarDisplay();renderGardenProgress();closeParentReset();gardenEl('parent-reset-message').textContent='Progress reset. Mahbir can start fresh!';
+}
 function renderGardenProgress(){
+ const allDays=Object.keys(gardenStats);let completed=0,explored=0;
+ allDays.forEach(day=>Object.values(gardenStats[day]).forEach(item=>{completed+=item.correct||0;explored+=item.learn||0;}));
+ gardenEl('parent-stars').textContent=starCount;gardenEl('parent-days').textContent=allDays.length;gardenEl('parent-completed').textContent=completed;gardenEl('parent-explored').textContent=explored;
  const list=gardenEl('garden-progress');const days=Object.keys(gardenStats).sort().reverse().slice(0,7);list.replaceChildren();
  if(!days.length){list.textContent='Complete an Urdu activity, game or tracing practice to see progress here.';return;}
  days.forEach(day=>{const wrap=document.createElement('article');wrap.className='progress-day';const heading=document.createElement('h3');heading.textContent=day===todayKey()?'Today · '+day:day;wrap.append(heading);Object.entries(gardenStats[day]).forEach(([name,item])=>{const r=document.createElement('div');r.className='progress-row';const label=document.createElement('span');label.textContent=name;const n=document.createElement('strong');n.textContent=(item.correct||0)+' completed · '+(item.learn||0)+' explored';r.append(label,n);wrap.append(r);});list.append(wrap);});
 }
 function initGardenExpansion(){
  renderUr();initPlay();initTrace();printUrStatus();renderGardenProgress();
+ gardenEl('parent-unlock-form').addEventListener('submit',unlockParentMode);gardenEl('parent-reset-form').addEventListener('submit',resetParentProgress);
 }
 
         // --- App Initialization ---
