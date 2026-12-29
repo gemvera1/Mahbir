@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Mahbir | Little Star Learning Garden</title>
+    <meta name="theme-color" content="#F8DAE6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Mahbir">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" sizes="192x192" type="image/png" href="app-icon-192.png">
+
     <!-- Local static styles: no blocking Tailwind runtime needed. -->
     <!-- Google Fonts: Fredoka for friendly, rounded preschool typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -527,7 +535,18 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
 .mahbir-welcome-portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 41%}
 .mahbir-header-portrait{width:38px;height:38px;object-fit:cover;object-position:center 40%;border:2px solid #ffb9ce;border-radius:50%;display:block}
 @media(max-width:540px){#section-home .mahbir-welcome.has-portrait{gap:12px;padding:13px 11px}#section-home .mahbir-welcome-portrait{flex-basis:36%;width:36%;border-width:3px;border-radius:19px}#section-home .mahbir-welcome-copy>div:first-child{font-size:1.5rem}#section-home .mahbir-welcome h1{font-size:clamp(1.3rem,5vw,1.75rem)}#section-home .mahbir-welcome p{font-size:.9rem;line-height:1.3}#section-home .mahbir-welcome-copy>div:last-child{gap:5px;padding:5px 7px;border-width:2px}#section-home .mahbir-welcome-copy>div:last-child>div:first-child{width:31px;height:39px}#section-home .mahbir-welcome-copy>div:last-child .text-xl{font-size:.95rem}#section-home .mahbir-welcome-copy>div:last-child .text-sm{font-size:.75rem}#section-home .mahbir-welcome-copy>div:last-child .text-xs{font-size:.65rem}}
-</style></head>
+</style><style>
+.mahbir-install{max-width:560px;margin:16px auto 0;text-align:left;border:2px solid #e7bfd5;background:#fff9fc;border-radius:18px;padding:11px 14px;color:#5c4b51;font-size:.94rem}
+.mahbir-install summary{font-weight:700;color:#865878;cursor:pointer;min-height:38px;line-height:38px;touch-action:manipulation}
+.mahbir-install p{margin:7px 0}
+.mahbir-install .install-action{background:#865878;border:0;border-radius:12px;color:white;font-weight:700;padding:12px 16px;min-height:46px;margin:6px 0;width:100%}
+.mahbir-install [hidden]{display:none!important}
+.mahbir-install .install-note{font-size:.86rem;color:#695c66;margin-top:9px}
+html.mahbir-standalone header{padding-top:calc(.625rem + env(safe-area-inset-top))}
+html.mahbir-standalone .garden-mobile-nav{padding-bottom:calc(.5rem + env(safe-area-inset-bottom))}
+@media(max-width:767px){html.mahbir-standalone body{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}}
+</style>
+</head>
 <body class="bg-polka min-h-screen flex flex-col pb-24 md:pb-8">
 
     <!-- Confetti Celebration Canvas -->
@@ -676,6 +695,15 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
                 </button>
             </div>
 <div class="text-center"><button class="parent-link" onclick="navigateTo('parent')">🔒 Parent Mode · Progress & settings</button></div>
+<details id="mahbir-install-panel" class="mahbir-install">
+    <summary>📲 Install Mahbir's app</summary>
+    <button id="mahbir-install-button" class="install-action" type="button" hidden>Install Mahbir</button>
+    <p id="mahbir-install-ios"><strong>iPhone / iPad:</strong> Open this page in Safari, tap Share, choose Add to Home Screen, enable Open as Web App if shown, then tap Add.</p>
+    <p id="mahbir-install-android"><strong>Android:</strong> Open in Chrome, tap the three-dot menu and select Install app or Add to Home screen.</p>
+    <p id="mahbir-install-desktop"><strong>Computer:</strong> In Chrome or Edge use the install icon in the address bar, or the browser's app installation menu.</p>
+    <p class="install-note" id="mahbir-offline-status" aria-live="polite">Preparing offline learning files…</p>
+    <p class="install-note">Progress is stored on this device. Some online pronunciation clips and device voices may need internet.</p>
+</details>
         </section>
 
         <!-- ============================================
@@ -1980,5 +2008,30 @@ function initGardenExpansion(){
         }
         startMahbir();
     </script>
+<script>
+(function(){
+  var installEvent=null, panel=document.getElementById('mahbir-install-panel'),
+      btn=document.getElementById('mahbir-install-button'),status=document.getElementById('mahbir-offline-status');
+  var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+  if(standalone){document.documentElement.classList.add('mahbir-standalone');panel.hidden=true;}
+  var ios=/iPad|iPhone|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var android=/Android/i.test(navigator.userAgent);
+  if(ios){document.getElementById('mahbir-install-android').hidden=true;document.getElementById('mahbir-install-desktop').hidden=true;}
+  else if(android){document.getElementById('mahbir-install-ios').hidden=true;document.getElementById('mahbir-install-desktop').hidden=true;}
+  else {document.getElementById('mahbir-install-ios').hidden=true;document.getElementById('mahbir-install-android').hidden=true;}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvent=e;btn.hidden=false;});
+  btn.addEventListener('click',function(){
+     if(!installEvent)return;
+     var e=installEvent;installEvent=null;btn.hidden=true;
+     try{e.prompt();if(e.userChoice)e.userChoice.then(function(choice){if(choice.outcome==='accepted')panel.open=false;}).catch(function(){});}catch(err){}
+  });
+  window.addEventListener('appinstalled',function(){installEvent=null;btn.hidden=true;panel.open=false;});
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(function(){
+      return navigator.serviceWorker.ready;
+    }).then(function(){status.textContent='Offline learning files are ready on this device.';}).catch(function(){status.textContent='Online learning is available. Offline setup could not finish.';});
+  }else{status.textContent='This browser supports online learning only.';}
+})();
+</script>
 </body>
 </html>
