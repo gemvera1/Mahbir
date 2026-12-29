@@ -516,6 +516,17 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
 .parent-danger{display:inline-block;background:#b84248;color:white;font-weight:700;border-radius:12px;padding:12px 18px;min-height:46px;margin-top:8px}
 #parent-reset-message{font-weight:600;color:#79383a;margin-top:8px}
 @media(max-width:600px){.parent-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><style>
+.mahbir-welcome [hidden],.mahbir-header-portrait[hidden],header button span[hidden]{display:none!important}
+#section-home .mahbir-welcome {padding:18px 20px;display:block;background:linear-gradient(120deg,#fff9f1,#fff7fc 60%,#f1fbe9)}
+#section-home .mahbir-welcome.has-portrait{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,36px);text-align:left;flex-wrap:nowrap}
+#section-home .mahbir-welcome-copy{min-width:0;flex:1;padding:0;margin:0;text-align:center;font-size:1rem;line-height:normal}
+#section-home .mahbir-welcome-copy>div:first-child{font-size:2.2rem;line-height:1.05}
+#section-home .mahbir-welcome-copy>div:last-child{margin-top:10px;padding:8px 14px}
+#section-home .mahbir-welcome-portrait{flex:0 0 clamp(146px,27vw,236px);width:clamp(146px,27vw,236px);margin:0;border-radius:30px;border:5px solid #fff;box-shadow:0 0 0 2px #f3aec4,0 7px 0 #eec3d1;overflow:hidden;background:#f8d9e4}
+.mahbir-welcome-portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 41%}
+.mahbir-header-portrait{width:38px;height:38px;object-fit:cover;object-position:center 40%;border:2px solid #ffb9ce;border-radius:50%;display:block}
+@media(max-width:540px){#section-home .mahbir-welcome.has-portrait{gap:12px;padding:13px 11px}#section-home .mahbir-welcome-portrait{flex-basis:36%;width:36%;border-width:3px;border-radius:19px}#section-home .mahbir-welcome-copy>div:first-child{font-size:1.5rem}#section-home .mahbir-welcome h1{font-size:clamp(1.3rem,5vw,1.75rem)}#section-home .mahbir-welcome p{font-size:.9rem;line-height:1.3}#section-home .mahbir-welcome-copy>div:last-child{gap:5px;padding:5px 7px;border-width:2px}#section-home .mahbir-welcome-copy>div:last-child>div:first-child{width:31px;height:39px}#section-home .mahbir-welcome-copy>div:last-child .text-xl{font-size:.95rem}#section-home .mahbir-welcome-copy>div:last-child .text-sm{font-size:.75rem}#section-home .mahbir-welcome-copy>div:last-child .text-xs{font-size:.65rem}}
 </style></head>
 <body class="bg-polka min-h-screen flex flex-col pb-24 md:pb-8">
 
@@ -527,7 +538,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
         <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
             <!-- Logo / Home Trigger -->
             <button onclick="navigateTo('home')" class="flex items-center gap-2 btn-bounce bg-vanilla border-2 border-blush rounded-full px-3 py-1.5 shadow-bubbly-sm">
-                <span class="text-2xl sm:text-3xl animate-twinkle">🌟</span>
+                <img src="Gemini_Generated_Image_41242a09424dd7b3.webp" class="mahbir-header-portrait" alt="" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="text-2xl sm:text-3xl animate-twinkle">🌟</span>
                 <span class="text-lg sm:text-2xl font-bold text-blush-dark tracking-wide">Mahbir</span>
             </button>
 
@@ -578,7 +589,11 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
         ============================================= -->
         <section id="section-home" class="page-section space-y-6 animate-pop">
             <!-- Hero Greeting Banner -->
-            <div class="bg-white/95 rounded-[2rem] border-4 border-blush p-5 sm:p-8 shadow-bubbly text-center relative overflow-hidden">
+            <div class="mahbir-welcome bg-white/95 rounded-[2rem] border-4 border-blush p-5 sm:p-8 shadow-bubbly text-center relative overflow-hidden">
+                <figure class="mahbir-welcome-portrait" hidden>
+                    <img src="Gemini_Generated_Image_41242a09424dd7b3.webp" alt="Mahbir's illustrated princess portrait" width="864" height="1152" onload="this.parentNode.hidden=false;this.parentNode.parentNode.classList.add('has-portrait')" onerror="this.parentNode.hidden=true">
+                </figure>
+                <div class="mahbir-welcome-copy">
                 <div class="text-5xl sm:text-6xl mb-2 animate-float inline-block">🌈</div>
                 <h1 class="text-3xl sm:text-5xl font-bold text-blush-dark tracking-tight mb-2">
                     Let's Play & Learn, Mahbir!
@@ -608,6 +623,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
                         <div class="text-xl sm:text-2xl font-bold text-cocoa"><span id="home-star-count">0</span> / 20 Stars</div>
                         <div class="text-xs sm:text-sm text-cocoa/70 font-medium">Tap to see your stars!</div>
                     </div>
+                </div>
                 </div>
             </div>
 
