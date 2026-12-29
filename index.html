@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Mahbir | Little Star Learning Garden</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -46,6 +46,7 @@
         }
     </script>
 
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Fredoka', sans-serif;
@@ -62,7 +63,6 @@
             background-size: 40px 40px;
             background-position: 0 0, 20px 20px;
         }
-4
         /* Bouncy button press feedback */
         .btn-bounce {
             transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
@@ -140,6 +140,69 @@
             background: #FFD6E0;
             border-radius: 10px;
         }
+
+/* Expanded preschool UI, preserving the original pastel garden. */
+body{min-width:0;color:#51434e}
+header{position:sticky;top:0;z-index:40}
+.garden-desktop-nav{flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.page-section.animate-pop{animation:sectionEnter .22s ease-out both}
+@keyframes sectionEnter{from{opacity:.6;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outline-offset:3px}
+.garden-panel{background:#fffefa;border:3px solid #d6c7ef;border-radius:28px;padding:clamp(14px,3vw,28px);box-shadow:0 6px 0 #c4b2df44;text-align:center}
+.garden-panel h2{font-size:clamp(1.75rem,4.8vw,2.65rem);font-weight:700;line-height:1.2;color:#614f82}
+.garden-panel h3{font-size:clamp(1.15rem,3vw,1.55rem);font-weight:700}
+.garden-panel p{font-size:clamp(.95rem,2.4vw,1.12rem)}
+.garden-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0}
+.garden-pill{background:#fff;border:2px solid #e1cde8;border-radius:18px;padding:12px 15px;font-weight:600;color:#574760;font-size:1.05rem;min-height:48px;box-shadow:0 3px 0 #e4d5ed;transition:transform .12s}
+.garden-pill:active,.garden-tile:active,.garden-answer:active,.garden-action:active{transform:scale(.97)}
+.garden-pill.selected{background:#e5d7ff;border-color:#9976d4;box-shadow:0 3px 0 #9976d4}
+.garden-action{min-height:54px;padding:10px 18px;border:3px solid #8ac9a0;background:#d4f5dd;border-radius:18px;font-size:1.12rem;font-weight:700;box-shadow:0 4px 0 #b6dfc4;transition:transform .12s}
+.garden-action.alt{background:#d4eeff;border-color:#81bde8;box-shadow:0 4px 0 #c3dff5}
+.garden-action.sun{background:#fff0b8;border-color:#e5bc57;box-shadow:0 4px 0 #f6e0a0}
+.garden-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.garden-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:10px;margin-top:16px}
+.garden-tile{border:3px solid white;border-radius:22px;min-height:120px;box-shadow:0 4px 0 #cfc4cd;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;padding:8px;transition:transform .12s}
+.tone-0{background:#ffe0e9}.tone-1{background:#d7f4da}.tone-2{background:#e9ddff}.tone-3{background:#d8eeff}.tone-4{background:#fff1c6}
+.tile-glyph{font-size:clamp(2.5rem,6vw,3.5rem);font-weight:700;line-height:1.1}
+.ur-script{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic","Jameel Noori Nastaleeq","Arial",serif;font-weight:600;line-height:1.8;direction:rtl}
+.small-ur{font-size:1.3rem}.ur-tile small{font-size:.8rem;color:#605468}
+.ur-spotlight{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10px;background:#fff9ec;border:3px solid #ead7bb;border-radius:24px;padding:12px;margin-top:16px}
+#ur-big{font-size:clamp(4rem,15vw,8rem);line-height:1.5}
+#ur-word{font-size:clamp(2rem,7vw,3.1rem);line-height:1.8;color:#604285}
+#ur-example{font-size:clamp(1.2rem,4vw,2rem);white-space:normal;overflow-wrap:anywhere}
+#ur-roman{font-size:1.25rem;font-weight:700}
+.ur-detail{min-width:0}.voice-status{margin-top:12px;color:#615a65;font-size:.78rem!important;line-height:1.45}
+.garden-quiz{background:#fff9ec;border:3px solid #f1d28d;border-radius:24px;padding:16px;margin-top:15px}
+.garden-answer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px auto;max-width:680px}
+.garden-answer{border:3px solid #fff;border-radius:24px;min-height:105px;font-size:clamp(2.55rem,9vw,5.25rem);line-height:1.5;padding:8px;box-shadow:0 4px 0 #d3c8d2;font-weight:700;transition:transform .12s;overflow-wrap:anywhere}
+.garden-answer.correct{background:#d2f7d9;border-color:#4f9a69;box-shadow:0 4px 0 #8ecb9f}
+.garden-answer.retry{border-color:#e3b56c;opacity:.70}
+.group-answer{font-size:clamp(1.15rem,4.5vw,2.4rem);line-height:1.65;padding:9px}
+.game-visual{font-size:clamp(2rem,6.5vw,4.5rem);margin:10px auto;line-height:1.7;min-height:2rem;max-width:100%}
+.garden-feedback{min-height:2rem;font-weight:700;color:#45724e;font-size:1.25rem;margin-top:10px}
+.trace-stage{position:relative;max-width:540px;width:100%;aspect-ratio:4/3;margin:14px auto;border:4px solid #a6c7e7;border-radius:25px;background:repeating-linear-gradient(to bottom,#fff 0,#fff 62px,#e0edf9 63px,#fff 65px);overflow:hidden}
+#trace-ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(6rem,32vw,14rem);font-weight:700;line-height:1;color:#dbc9ef;pointer-events:none}
+#trace-ghost.ur-script{font-size:clamp(6rem,29vw,13rem);line-height:1.8}
+#trace-canvas{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:crosshair}
+.progress-day{text-align:left;background:#fff;border:2px solid #eadcf9;border-radius:18px;padding:14px;margin-top:10px}
+.progress-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #eee3ef;font-size:.9rem}
+.parent-link{font-size:.85rem;min-height:42px;padding:6px 12px;color:#685c72;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.home-mini-jar{cursor:pointer}
+@media (max-width:767px){
+ .garden-section-title{font-size:1.7rem}
+ .garden-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .garden-tile{min-height:96px;padding:5px}
+ .garden-pill{padding:10px 12px;font-size:.95rem}
+ .garden-answer-grid{gap:7px}
+ .garden-answer{min-height:88px;border-radius:18px}
+ .mobile-nav span:first-child{font-size:1.3rem}
+ .mobile-nav span:last-child{font-size:10px}
+ .trace-stage{aspect-ratio:4/3}
+ .garden-mobile-nav{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}
+
     </style>
 </head>
 <body class="bg-polka min-h-screen flex flex-col pb-24 md:pb-8">
@@ -173,7 +236,7 @@
     </header>
 
     <!-- Desktop / Tablet Top Navigation Bar -->
-    <nav class="hidden md:flex justify-center gap-3 mt-4 px-4 max-w-5xl mx-auto w-full">
+    <nav class="garden-desktop-nav hidden md:flex justify-center px-4 max-w-5xl mx-auto w-full">
         <button onclick="navigateTo('home')" data-nav="home" class="nav-pill btn-bounce flex items-center gap-2 px-4 py-2 rounded-2xl border-2 font-bold text-base bg-white border-blush text-cocoa shadow-bubbly-sm">
             <span class="text-xl">🏡</span> Home
         </button>
@@ -192,6 +255,7 @@
         <button onclick="navigateTo('stories')" data-nav="stories" class="nav-pill btn-bounce flex items-center gap-2 px-4 py-2 rounded-2xl border-2 font-bold text-base bg-white border-sunbeam-dark text-cocoa shadow-bubbly-sm">
             <span class="text-xl">📖</span> Stories
         </button>
+<button onclick="navigateTo('urdu')" data-nav="urdu" class="nav-pill btn-bounce flex items-center gap-2 px-3 py-2 rounded-2xl border-2 font-bold text-base bg-white border-lavender-dark text-cocoa shadow-bubbly-sm"><span class="text-xl">🌙</span> Urdu</button><button onclick="navigateTo('play')" data-nav="play" class="nav-pill btn-bounce flex items-center gap-2 px-3 py-2 rounded-2xl border-2 font-bold text-base bg-white border-mint-dark text-cocoa shadow-bubbly-sm"><span class="text-xl">🧩</span> Games</button><button onclick="navigateTo('trace')" data-nav="trace" class="nav-pill btn-bounce flex items-center gap-2 px-3 py-2 rounded-2xl border-2 font-bold text-base bg-white border-skysoft-dark text-cocoa shadow-bubbly-sm"><span class="text-xl">✏️</span> Trace</button>
     </nav>
 
     <!-- Main Dynamic Content Area -->
@@ -205,10 +269,10 @@
             <div class="bg-white/95 rounded-[2rem] border-4 border-blush p-5 sm:p-8 shadow-bubbly text-center relative overflow-hidden">
                 <div class="text-5xl sm:text-6xl mb-2 animate-float inline-block">🌈</div>
                 <h1 class="text-3xl sm:text-5xl font-bold text-blush-dark tracking-tight mb-2">
-                    Let's Play & Learn!
+                    Let's Play & Learn, Mahbir!
                 </h1>
                 <p class="text-lg sm:text-xl text-cocoa/80 font-medium max-w-lg mx-auto">
-                    Tap any picture below to start a fun adventure and fill your Star Jar!
+                    Choose a picture. Listen, play and collect stars!
                 </p>
 
                 <!-- Mini Star Jar Preview -->
@@ -237,6 +301,7 @@
 
             <!-- Big Colorful Activity Cards Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+<button onclick="navigateTo('urdu')" class="btn-bounce bg-lavender border-4 border-lavender-dark rounded-[2rem] p-5 shadow-bubbly-purple flex flex-col items-center text-center group"><div class="w-24 h-24 rounded-full bg-white flex items-center justify-center text-5xl mb-3 shadow-inner group-hover:scale-110 transition-transform">🌙</div><h2 class="text-2xl sm:text-3xl font-bold text-cocoa">Urdu Garden · اردو</h2><p class="text-base font-medium text-cocoa/80 mt-1">Letters, words, numbers & pronunciation</p></button><button onclick="navigateTo('play')" class="btn-bounce bg-mint border-4 border-mint-dark rounded-[2rem] p-5 shadow-bubbly-green flex flex-col items-center text-center group"><div class="w-24 h-24 rounded-full bg-white flex items-center justify-center text-5xl mb-3 shadow-inner group-hover:scale-110 transition-transform">🧩</div><h2 class="text-2xl sm:text-3xl font-bold text-cocoa">Little Thinkers</h2><p class="text-base font-medium text-cocoa/80 mt-1">Picture games, memory & life skills</p></button><button onclick="navigateTo('trace')" class="btn-bounce bg-skysoft border-4 border-skysoft-dark rounded-[2rem] p-5 shadow-bubbly-blue flex flex-col items-center text-center group"><div class="w-24 h-24 rounded-full bg-white flex items-center justify-center text-5xl mb-3 shadow-inner group-hover:scale-110 transition-transform">✏️</div><h2 class="text-2xl sm:text-3xl font-bold text-cocoa">Trace & Write</h2><p class="text-base font-medium text-cocoa/80 mt-1">Trace ABC, اردو, numbers & shapes</p></button>
                 <!-- ABC Card -->
                 <button onclick="navigateTo('abc')" class="btn-bounce bg-blush border-4 border-blush-dark rounded-[2rem] p-6 shadow-bubbly-pink flex flex-col items-center text-center group">
                     <div class="w-24 h-24 rounded-full bg-white flex items-center justify-center text-5xl mb-3 shadow-inner group-hover:scale-110 transition-transform">
@@ -252,7 +317,7 @@
                         🍓
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-bold text-cocoa">Number Garden</h2>
-                    <p class="text-base font-medium text-cocoa/80 mt-1">Count 1 to 10 & play a game!</p>
+                    <p class="text-base font-medium text-cocoa/80 mt-1">Count 1 to 20 & play a game!</p>
                 </button>
 
                 <!-- Colors & Shapes Card -->
@@ -274,7 +339,7 @@
                 </button>
 
                 <!-- Rhyme & Story Corner Card -->
-                <button onclick="navigateTo('stories')" class="btn-bounce bg-sunbeam border-4 border-sunbeam-dark rounded-[2rem] p-6 shadow-bubbly-yellow flex flex-col items-center text-center group sm:col-span-2 lg:col-span-2">
+                <button onclick="navigateTo('stories')" class="btn-bounce bg-sunbeam border-4 border-sunbeam-dark rounded-[2rem] p-6 shadow-bubbly-yellow flex flex-col items-center text-center group">
                     <div class="w-24 h-24 rounded-full bg-white flex items-center justify-center text-5xl mb-3 shadow-inner group-hover:scale-110 transition-transform">
                         📖
                     </div>
@@ -282,6 +347,7 @@
                     <p class="text-base font-medium text-cocoa/80 mt-1">Listen to sweet rhymes and kitten stories!</p>
                 </button>
             </div>
+<div class="text-center"><button class="parent-link" onclick="navigateTo('parent');renderGardenProgress()">Grown-up Corner · Practice history</button></div>
         </section>
 
         <!-- ============================================
@@ -294,7 +360,7 @@
 
                 <!-- Featured Spotlight Card -->
                 <div id="abc-spotlight" onclick="speakCurrentABC()" class="mt-4 mx-auto max-w-md bg-vanilla border-4 border-blush rounded-[2rem] p-6 flex items-center justify-center gap-6 cursor-pointer btn-bounce shadow-bubbly">
-                    <div id="abc-spot-letter" class="text-6xl sm:text-7xl font-bold text-blush-dark">A</div>
+                    <div id="abc-spot-letter" class="text-5xl sm:text-6xl font-bold text-blush-dark">A a</div>
                     <div class="text-left">
                         <div id="abc-spot-emoji" class="text-6xl sm:text-7xl animate-float">🍎</div>
                         <div id="abc-spot-word" class="text-2xl sm:text-3xl font-bold text-cocoa mt-1">Apple</div>
@@ -315,7 +381,7 @@
             <div class="bg-white/95 rounded-[2rem] border-4 border-mint-dark p-4 sm:p-6 shadow-bubbly-green text-center">
                 <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
                     <button id="num-mode-explore" onclick="setNumberMode('explore')" class="btn-bounce px-5 py-2.5 rounded-2xl border-2 border-mint-dark bg-mint font-bold text-lg text-cocoa shadow-bubbly-sm">
-                        🌸 Count 1–10
+                        🌸 Count 1–20
                     </button>
                     <button id="num-mode-game" onclick="setNumberMode('game')" class="btn-bounce px-5 py-2.5 rounded-2xl border-2 border-sunbeam-dark bg-white font-bold text-lg text-cocoa shadow-bubbly-sm">
                         🎮 Count With Me!
@@ -453,31 +519,13 @@
                 <p class="text-base sm:text-lg text-cocoa/80 font-medium">Pick a story and tap "Read to Me!"</p>
             </div>
 
-            <!-- Story Selection Pills -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <button onclick="selectStory(0)" class="story-tab btn-bounce bg-white border-4 border-sunbeam-dark rounded-3xl p-4 shadow-bubbly-yellow flex items-center gap-3">
-                    <span class="text-4xl">🌟</span>
-                    <div class="text-left">
-                        <div class="font-bold text-lg text-cocoa">Twinkle Star</div>
-                        <div class="text-xs font-semibold text-cocoa/60">Classic Rhyme</div>
-                    </div>
-                </button>
-                <button onclick="selectStory(1)" class="story-tab btn-bounce bg-white border-4 border-lavender-dark rounded-3xl p-4 shadow-bubbly-purple flex items-center gap-3">
-                    <span class="text-4xl">🐑</span>
-                    <div class="text-left">
-                        <div class="font-bold text-lg text-cocoa">Baa Baa Sheep</div>
-                        <div class="text-xs font-semibold text-cocoa/60">Classic Rhyme</div>
-                    </div>
-                </button>
-                <button onclick="selectStory(2)" class="story-tab btn-bounce bg-white border-4 border-blush-dark rounded-3xl p-4 shadow-bubbly-pink flex items-center gap-3">
-                    <span class="text-4xl">🐱</span>
-                    <div class="text-left">
-                        <div class="font-bold text-lg text-cocoa">Snowy the Kitten</div>
-                        <div class="text-xs font-semibold text-cocoa/60">Sweet Story</div>
-                    </div>
-                </button>
-            </div>
 
+<div class="garden-tabs">
+<button id="story-en-tab" class="garden-pill selected" onclick="setStoryLanguage('en')">📖 English</button>
+<button id="story-ur-tab" class="garden-pill" onclick="setStoryLanguage('ur')">🌙 اردو</button>
+</div>
+<div id="story-voice-note" class="voice-status text-center" hidden>Urdu pronunciation uses your device voice; see Urdu Garden for audio availability.</div>
+<div id="story-shelf" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
             <!-- Story Reader Book Card -->
             <div class="bg-white border-4 border-sunbeam-dark rounded-[2rem] p-6 sm:p-8 shadow-bubbly text-center relative overflow-hidden">
                 <div id="story-visual" class="text-7xl sm:text-8xl mb-4 animate-float inline-block">
@@ -499,36 +547,100 @@
             </div>
         </section>
 
+
+<section id="section-urdu" class="page-section hidden space-y-4">
+  <div class="garden-panel" id="urdu-garden">
+    <div class="text-5xl mb-1" aria-hidden="true">🌙📚</div>
+    <h2>Urdu Garden <span class="ur-script" lang="ur" dir="rtl">اردو</span></h2>
+    <p>Tap and listen · <span lang="ur" class="ur-script">سنیں اور سیکھیں</span></p>
+    <div class="garden-tabs">
+      <button class="garden-pill selected" data-urmode="letters" onclick="setUrMode('letters')">🔤 Letters · حروف</button>
+      <button class="garden-pill" data-urmode="words" onclick="setUrMode('words')">🖼️ Words · الفاظ</button>
+      <button class="garden-pill" data-urmode="numbers" onclick="setUrMode('numbers')">🔢 Numbers · گنتی</button>
+    </div>
+    <div id="ur-categories" class="garden-tabs" hidden></div>
+    <div id="ur-explore">
+      <div class="ur-spotlight">
+        <button id="ur-big" class="ur-script btn-bounce" onclick="hearUr()" aria-label="Hear Urdu pronunciation">ا</button>
+        <div class="ur-detail">
+          <div id="ur-word" class="ur-script" lang="ur" dir="rtl">الف</div>
+          <div id="ur-roman">Alif</div>
+          <div id="ur-example" lang="ur" class="mt-1"></div>
+          <div id="ur-example-roman" class="text-sm font-semibold"></div>
+        </div>
+      </div>
+      <div class="garden-actions">
+        <button class="garden-action alt" onclick="urStep(-1)" aria-label="Previous card">←</button>
+        <button class="garden-action sun" onclick="hearUr()">🔊 Listen</button>
+        <button class="garden-action alt" onclick="urStep(1)" aria-label="Next card">→</button>
+        <button class="garden-action" onclick="beginUrQuiz()">🎮 Find it!</button>
+      </div>
+      <div id="ur-grid" class="garden-grid"></div>
+    </div>
+    <div id="ur-quiz" class="garden-quiz" hidden>
+      <h3 id="ur-question">Listen and find</h3>
+      <button class="garden-action sun mt-3" onclick="hearUrQuestion()">🔊 Listen</button>
+      <div id="ur-hint" class="ur-script text-xl mt-3" lang="ur"></div>
+      <div id="ur-answers" class="garden-answer-grid"></div>
+      <div id="ur-feedback" class="garden-feedback" aria-live="polite"></div>
+      <div class="garden-actions">
+        <button class="garden-action alt" onclick="returnUr()">↩ Learn</button>
+        <button id="ur-next" class="garden-action" onclick="beginUrQuiz()" hidden>Next →</button>
+      </div>
+    </div>
+    <p id="ur-voice-status" class="voice-status" aria-live="polite"></p>
+  </div>
+</section>
+<section id="section-play" class="page-section hidden space-y-4">
+  <div class="garden-panel">
+    <div class="text-5xl mb-1">🧩</div><h2>Little Thinkers</h2><p>Listen, look, tap and play!</p>
+    <div id="play-modes" class="garden-tabs"></div>
+    <div class="garden-quiz">
+      <h3 id="play-question"></h3>
+      <button class="garden-action sun mt-3" onclick="playHear()">🔊 Hear it</button>
+      <div id="play-visual" class="game-visual"></div>
+      <div id="play-board" class="garden-answer-grid"></div>
+      <div id="play-feedback" class="garden-feedback" aria-live="polite"></div>
+      <div class="garden-actions"><button id="play-next" class="garden-action" onclick="newGame()" hidden>Next →</button></div>
+    </div>
+  </div>
+</section>
+<section id="section-trace" class="page-section hidden space-y-4">
+  <div class="garden-panel">
+    <div class="text-5xl mb-1">✏️</div><h2>Trace & Write</h2><p>Follow the big shape with your finger.</p>
+    <div class="garden-tabs">
+      <button class="garden-pill selected" data-trace="English" onclick="traceMode('English')">ABC</button>
+      <button class="garden-pill" data-trace="Urdu" onclick="traceMode('Urdu')">اردو</button>
+      <button class="garden-pill" data-trace="Numbers" onclick="traceMode('Numbers')">123</button>
+      <button class="garden-pill" data-trace="Shapes" onclick="traceMode('Shapes')">○ △ □</button>
+    </div>
+    <div class="flex items-center justify-center gap-3 flex-wrap">
+      <button class="garden-action alt" onclick="traceStep(-1)" aria-label="Previous">←</button>
+      <button id="trace-name" class="garden-action sun" onclick="traceHear()">A</button>
+      <button class="garden-action alt" onclick="traceStep(1)" aria-label="Next">→</button>
+    </div>
+    <div id="trace-position" class="text-sm font-semibold mt-2"></div>
+    <div class="trace-stage"><div id="trace-ghost" aria-hidden="true">A</div><canvas id="trace-canvas" width="640" height="480" aria-label="Trace the letter using your finger or mouse"></canvas></div>
+    <div class="garden-actions">
+      <button class="garden-action alt" onclick="clearTrace()">🧽 Clear</button>
+      <button class="garden-action" onclick="finishTrace()">⭐ Done!</button>
+    </div>
+    <div id="trace-feedback" class="garden-feedback" aria-live="polite"></div>
+  </div>
+</section>
+<section id="section-parent" class="page-section hidden space-y-4">
+  <div class="garden-panel">
+    <h2>Grown-up Corner</h2><p>See Mahbir's practice on this device.</p><div id="garden-progress" class="mt-4 text-left"></div>
+    <p class="voice-status">Stars and activity history are stored in this browser, not synced across devices. Urdu audio uses an available device voice; Hindi or Roman Urdu fallback is approximate. Handwriting practice is not a handwriting accuracy score.</p>
+    <button class="garden-action mt-4" onclick="navigateTo('home')">🏡 Back to Garden</button>
+  </div>
+</section>
+
     </main>
 
     <!-- Bottom Mobile/Tablet Navigation Bar -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t-4 border-blush px-2 py-2 shadow-[0_-4px_15px_rgba(0,0,0,0.06)]">
-        <div class="grid grid-cols-6 gap-1 max-w-md mx-auto">
-            <button onclick="navigateTo('home')" data-nav="home" class="mobile-nav flex flex-col items-center justify-center py-1.5 rounded-2xl">
-                <span class="text-2xl">🏡</span>
-                <span class="text-[11px] font-bold mt-0.5">Home</span>
-            </button>
-            <button onclick="navigateTo('abc')" data-nav="abc" class="mobile-nav flex flex-col items-center justify-center py-1.5 rounded-2xl">
-                <span class="text-2xl">🔤</span>
-                <span class="text-[11px] font-bold mt-0.5">ABCs</span>
-            </button>
-            <button onclick="navigateTo('numbers')" data-nav="numbers" class="mobile-nav flex flex-col items-center justify-center py-1.5 rounded-2xl">
-                <span class="text-2xl">🍓</span>
-                <span class="text-[11px] font-bold mt-0.5">123s</span>
-            </button>
-            <button onclick="navigateTo('colors')" data-nav="colors" class="mobile-nav flex flex-col items-center justify-center py-1.5 rounded-2xl">
-                <span class="text-2xl">🎨</span>
-                <span class="text-[11px] font-bold mt-0.5">Colors</span>
-            </button>
-            <button onclick="navigateTo('draw')" data-nav="draw" class="mobile-nav flex flex-col items-center justify-center py-1.5 rounded-2xl">
-                <span class="text-2xl">🖍️</span>
-                <span class="text-[11px] font-bold mt-0.5">Draw</span>
-            </button>
-            <button onclick="navigateTo('stories')" data-nav="stories" class="mobile-nav flex flex-col items-center justify-center py-1.5 rounded-2xl">
-                <span class="text-2xl">📖</span>
-                <span class="text-[11px] font-bold mt-0.5">Stories</span>
-            </button>
-        </div>
+    <nav class="garden-mobile-nav md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t-4 border-blush px-2 py-2 shadow-[0_-4px_15px_rgba(0,0,0,0.06)]">
+<div class="grid grid-cols-5 gap-1 max-w-lg mx-auto"><button onclick="navigateTo('home')" data-nav="home" class="mobile-nav flex flex-col items-center justify-center py-2 rounded-2xl"><span>🏡</span><span class="font-bold">Home</span></button><button onclick="navigateTo('urdu')" data-nav="urdu" class="mobile-nav flex flex-col items-center justify-center py-2 rounded-2xl"><span>🌙</span><span class="font-bold">Urdu</span></button><button onclick="navigateTo('abc')" data-nav="abc" class="mobile-nav flex flex-col items-center justify-center py-2 rounded-2xl"><span>🔤</span><span class="font-bold">ABC</span></button><button onclick="navigateTo('numbers')" data-nav="numbers" class="mobile-nav flex flex-col items-center justify-center py-2 rounded-2xl"><span>🍓</span><span class="font-bold">Math</span></button><button onclick="navigateTo('play')" data-nav="play" class="mobile-nav flex flex-col items-center justify-center py-2 rounded-2xl"><span>🧩</span><span class="font-bold">Games</span></button></div>
     </nav>
 
     <!-- Star Jar Reward Modal -->
@@ -741,10 +853,11 @@
                 }
             });
 
+            if (sectionId === 'parent') renderGardenProgress();
             if (sectionId === 'draw') {
                 setTimeout(resizeDrawingCanvas, 50);
             }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'instant' });
         }
 
         // ============================================
@@ -787,18 +900,18 @@
                 const btn = document.createElement('button');
                 btn.className = `btn-bounce ${item.bg} border-4 border-white rounded-3xl p-3 sm:p-4 shadow-bubbly flex flex-col items-center justify-center`;
                 btn.innerHTML = `
-                    <span class="text-3xl sm:text-4xl font-bold text-cocoa">${item.l}</span>
+                    <span class="text-3xl sm:text-4xl font-bold text-cocoa">${item.l} ${item.l.toLowerCase()}</span>
                     <span class="text-3xl sm:text-4xl mt-1">${item.e}</span>
                 `;
                 btn.onclick = () => {
                     currentABC = item;
-                    document.getElementById('abc-spot-letter').textContent = item.l;
+                    document.getElementById('abc-spot-letter').textContent = item.l+' '+item.l.toLowerCase();
                     document.getElementById('abc-spot-emoji').textContent = item.e;
                     document.getElementById('abc-spot-word').textContent = item.w;
                     btn.classList.add('animate-wiggle');
                     setTimeout(() => btn.classList.remove('animate-wiggle'), 450);
                     speakCurrentABC();
-                    abcTaps++;
+                    gardenRecord("English letters","learn");abcTaps++;
                     if (abcTaps % 5 === 0) {
                         earnStarAndCelebrate('ABC Explorer Star! 🔤');
                     }
@@ -808,7 +921,7 @@
         }
 
         function speakCurrentABC() {
-            speak(`${currentABC.l} is for ${currentABC.w}!`);
+            speak(`${currentABC.l} is for ${currentABC.w}!`,.78,1.05);
         }
 
         // ============================================
@@ -816,10 +929,11 @@
         // ============================================
         const countingThemes = ['🍓', '🐱', '🦋', '🌸', '⭐'];
         let gameCorrectAnswer = 0;
+let countLocked = false;
 
         function initNumbers() {
             const container = document.getElementById('number-buttons');
-            for (let i = 1; i <= 10; i++) {
+            for (let i = 1; i <= 20; i++) {
                 const btn = document.createElement('button');
                 btn.className = 'btn-bounce bg-mint border-2 border-mint-dark rounded-2xl py-2.5 sm:py-3 text-2xl sm:text-3xl font-bold text-cocoa shadow-bubbly-green';
                 btn.textContent = i;
@@ -834,6 +948,7 @@
             const area = document.getElementById('number-objects-area');
             title.textContent = `${num}`;
             area.innerHTML = '';
+            area.style.fontSize=num>10?'clamp(1.8rem,5vw,3rem)':'';
             for (let i = 0; i < num; i++) {
                 const span = document.createElement('span');
                 span.textContent = emoji;
@@ -841,6 +956,7 @@
                 span.style.animationDelay = `${i * 0.08}s`;
                 area.appendChild(span);
             }
+            gardenRecord("English numbers","learn");
             speak(`${num}!`);
         }
 
@@ -869,6 +985,7 @@
         }
 
         function startCountingGameRound() {
+            countLocked=false;
             const items = [
                 { emoji: '🐱', name: 'kittens' },
                 { emoji: '🍓', name: 'strawberries' },
@@ -877,7 +994,7 @@
                 { emoji: '⭐', name: 'stars' }
             ];
             const pick = items[Math.floor(Math.random() * items.length)];
-            gameCorrectAnswer = Math.floor(Math.random() * 6) + 1; // 1 to 6 for age 4
+            gameCorrectAnswer = Math.floor(Math.random() * 10) + 1; // 1 to 10 for preschool practice
 
             const questionEl = document.getElementById('game-question');
             questionEl.textContent = `How many ${pick.name} do you see?`;
@@ -896,7 +1013,7 @@
             // Generate 3 distinct choices
             const choicesSet = new Set([gameCorrectAnswer]);
             while (choicesSet.size < 3) {
-                choicesSet.add(Math.floor(Math.random() * 7) + 1);
+                choicesSet.add(Math.floor(Math.random() * 10) + 1);
             }
             const choices = Array.from(choicesSet).sort((a, b) => a - b);
 
@@ -914,19 +1031,21 @@
         }
 
         function checkCountingAnswer(num, btn) {
+            if(countLocked)return;
             const feedback = document.getElementById('game-feedback');
             if (num === gameCorrectAnswer) {
+                countLocked=true;gardenRecord("English counting","correct");
                 feedback.textContent = `Yay! It is ${num}! 🎉`;
                 feedback.className = 'mt-4 text-2xl font-bold text-mint-dark';
                 speak(`Yay! You found ${num}!`);
                 earnStarAndCelebrate(`Awesome counting! ⭐`);
-                setTimeout(startCountingGameRound, 1800);
+                const next=document.createElement("button");next.className="garden-action mt-3";next.textContent="Next →";next.onclick=startCountingGameRound;feedback.append(document.createElement("br"),next);
             } else {
                 feedback.textContent = 'Almost! Try counting again! 😊';
                 feedback.className = 'mt-4 text-2xl font-bold text-blush-dark';
                 btn.classList.add('animate-wiggle');
                 setTimeout(() => btn.classList.remove('animate-wiggle'), 450);
-                speak('Almost! Try again!');
+                gardenRecord('English counting','try');speak('Almost! Try again!');
             }
         }
 
@@ -963,7 +1082,7 @@
                     document.getElementById('cs-stage-visual').innerHTML = c.emoji;
                     document.getElementById('cs-stage-title').textContent = c.name;
                     document.getElementById('cs-stage-subtitle').textContent = c.obj;
-                    speak(`${c.name}! Like a ${c.obj}`);
+                    gardenRecord('Colors','learn');speak(`${c.name}! Like a ${c.obj}`);
                 };
                 cGrid.appendChild(btn);
             });
@@ -979,7 +1098,7 @@
                     document.getElementById('cs-stage-visual').innerHTML = s.svg;
                     document.getElementById('cs-stage-title').textContent = s.name;
                     document.getElementById('cs-stage-subtitle').textContent = s.obj;
-                    speak(`${s.name}! ${s.obj}`);
+                    gardenRecord('Shapes','learn');speak(`${s.name}! ${s.obj}`);
                 };
                 sGrid.appendChild(btn);
             });
@@ -1139,6 +1258,21 @@
                 text: `Once upon a time, a tiny white kitten named Snowy woke up on a soft pink pillow.\nShe stretched her paws and said, "Meow!"\nSnowy chased a floating butterfly in the sunny garden, drank some warm milk, and curled up for a cozy nap under the twinkling stars.`
             }
         ];
+
+storiesData.push(...[{"title":"The Little Seed","emoji":"🌱","text":"Mahbir found a tiny seed. He put it in the soil, then gave it water. The sun shone. A little green leaf popped up! Mahbir smiled. Plants need water, light and care."},{"title":"Sharing the Blocks","emoji":"🧱","text":"Aisha had three red blocks. Her friend had none. She gave him one block, and they built a tall tower together. Sharing made their play more fun."},{"title":"The Lost Teddy","emoji":"🧸","text":"A little bear lost his teddy. He looked under the bed, behind the chair and in his toy box. There it was! The bear hugged his teddy and put it back on the shelf."},{"title":"Moon and the Firefly","emoji":"🌙","text":"A tiny firefly flickered in the garden. She saw the moon and waved. The moon shone softly. The firefly danced through the flowers and went home to sleep."},{"title":"بلی اور تتلی","emoji":"🦋","lang":"ur","text":"ایک چھوٹی بلی باغ میں گئی۔ اس نے ایک پیاری تتلی دیکھی۔ تتلی پھول پر بیٹھی۔ بلی خوش ہوئی اور گھر واپس آ گئی۔","roman":"Aik choti billi baagh mein gayi. Us ne aik pyaari titli dekhi. Titli phool par baithi. Billi khush hui aur ghar waapas aa gayi.","hi":"एक छोटी बिल्ली बाग़ में गई। उसने एक प्यारी तितली देखी। तितली फूल पर बैठी। बिल्ली ख़ुश हुई और घर वापस आ गई।"},{"title":"ننھا پودا","emoji":"🌻","lang":"ur","text":"علی نے مٹی میں بیج بویا۔ اس نے بیج کو پانی دیا۔ سورج نکلا۔ ایک ننھا سا پودا اُگ آیا۔ علی بہت خوش ہوا۔","roman":"Ali ne mitti mein beej boya. Us ne beej ko paani diya. Sooraj nikla. Aik nanha sa poda ug aaya. Ali bohat khush hua.","hi":"अली ने मिट्टी में बीज बोया। उसने बीज को पानी दिया। सूरज निकला। एक नन्हा सा पौदा उग आया। अली बहुत ख़ुश हुआ।"},{"title":"پیاری چڑیا","emoji":"🐦","lang":"ur","text":"ایک چڑیا درخت پر رہتی تھی۔ اس کے تین بچے تھے۔ چڑیا دانہ لائی۔ بچوں نے دانہ کھایا اور خوشی سے چہچہانے لگے۔","roman":"Aik chirya darakht par rehti thi. Us ke teen bachay thay. Chirya daana laayi. Bachon ne daana khaaya aur khushi se chehchahaanay lagay.","hi":"एक चिड़िया दरख़्त पर रहती थी। उसके तीन बच्चे थे। चिड़िया दाना लाई। बच्चों ने दाना खाया और ख़ुशी से चहचहाने लगे।"},{"title":"دوست کی مدد","emoji":"🫂","lang":"ur","text":"سارہ کا کھلونا گر گیا۔ زین نے کھلونا اٹھایا اور سارہ کو دیا۔ سارہ نے کہا، شکریہ! دونوں مسکرائے اور کھیلنے لگے۔","roman":"Sara ka khilona gir gaya. Zain ne khilona uthaya aur Sara ko diya. Sara ne kaha, shukriya! Dono muskuraye aur khelnay lagay.","hi":"सारा का खिलौना गिर गया। ज़ैन ने खिलौना उठाया और सारा को दिया। सारा ने कहा, शुक्रिया! दोनों मुस्कुराए और खेलने लगे।"}]);
+let storyLanguage='en';
+function initStoryShelf(){
+  const shelf=document.getElementById('story-shelf');shelf.replaceChildren();
+  storiesData.forEach((story,index)=>{
+    if((story.lang||'en')!==storyLanguage)return;
+    const button=document.createElement('button');button.className='story-tab btn-bounce bg-white border-4 border-sunbeam-dark rounded-3xl p-4 shadow-bubbly-yellow flex items-center gap-3';
+    const emoji=document.createElement('span');emoji.className='text-4xl';emoji.textContent=story.emoji;
+    const title=document.createElement('span');title.className='font-bold text-lg text-cocoa'+(story.lang==='ur'?' ur-script':'');title.textContent=story.title;if(story.lang==='ur')title.lang='ur';
+    button.append(emoji,title);button.onclick=()=>selectStory(index);shelf.append(button);
+  });
+}
+function setStoryLanguage(lang){storyLanguage=lang;document.getElementById('story-en-tab').classList.toggle('selected',lang==='en');document.getElementById('story-ur-tab').classList.toggle('selected',lang==='ur');document.getElementById('story-voice-note').hidden=lang!=='ur';initStoryShelf();selectStory(storiesData.findIndex(s=>(s.lang||'en')===lang));}
+
         let currentStoryIdx = 0;
 
         function selectStory(idx) {
@@ -1148,13 +1282,260 @@
             document.getElementById('story-visual').textContent = s.emoji;
             document.getElementById('story-title').textContent = s.title;
             document.getElementById('story-text').textContent = s.text;
+             for(const id of ['story-title','story-text']){const el=document.getElementById(id);el.dir=s.lang==='ur'?'rtl':'ltr';el.lang=s.lang||'en';el.classList.toggle('ur-script',s.lang==='ur');}
         }
 
         function readCurrentStory() {
             const s = storiesData[currentStoryIdx];
-            speak(`${s.title}. ${s.text.replace(/\n/g, ' ')}`, 0.88, 1.12);
+            if(s.lang==='ur')speakUr(s.text,s.roman,s.hi);
+            else speak(`${s.title}. ${s.text.replace(/\n/g, ' ')}`, 0.83, 1.08);
+            gardenRecord(s.lang==='ur'?'Urdu stories':'English stories','learn');
             earnStarAndCelebrate('Story Time Star! 📖');
         }
+
+
+/* Mahbir's Preschool Garden: bilingual activities and local learning history. */
+const gardenEl = id => document.getElementById(id);
+const mix = arr => {const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+const arabicNums = '۰۱۲۳۴۵۶۷۸۹';
+const toUrduNumber = n => String(n).replace(/\d/g,d=>arabicNums[d]);
+const lettersUr = [
+['ا','الف','Alif','انار','Anaar','🔴','अनार','अलिफ़'],
+['ب','بے','Bay','بلی','Billi','🐱','बिल्ली','बे'],
+['پ','پے','Pay','پتنگ','Patang','🪁','पतंग','पे'],
+['ت','تے','Tay','تتلی','Titli','🦋','तितली','ते'],
+['ٹ','ٹے','Ttay','ٹماٹر','Tamatar','🍅','टमाटर','टे'],
+['ث','ثے','Say','ثمر','Samar','🍎','समर','से'],
+['ج','جیم','Jeem','جہاز','Jahaaz','✈️','जहाज़','जीम'],
+['چ','چے','Chay','چڑیا','Chirya','🐦','चिड़िया','चे'],
+['ح','حے','Hay','حلوہ','Halwa','🍮','हलवा','हे'],
+['خ','خے','Khay','خرگوش','Khargosh','🐇','ख़रगोश','ख़े'],
+['د','دال','Daal','درخت','Darakht','🌳','दरख़्त','दाल'],
+['ڈ','ڈال','Ddaal','ڈبہ','Dabba','📦','डब्बा','डाल'],
+['ذ','ذال','Zaal','ذخیرہ','Zakheera','📦','ज़ख़ीरा','ज़ाल'],
+['ر','رے','Ray','رتھ','Rath','🛞','रथ','रे'],
+['ڑ','ڑے','Rray','پہاڑ','Pahaar','⛰️','पहाड़','ड़े'],
+['ز','زے','Zay','زیبرا','Zebra','🦓','ज़ेब्रा','ज़े'],
+['ژ','ژے','Zhay','ژالہ','Zhala','🌨️','झ़ाला','झ़े'],
+['س','سین','Seen','سیب','Saib','🍎','सेब','सीन'],
+['ش','شین','Sheen','شیر','Sher','🦁','शेर','शीन'],
+['ص','صاد','Saad','صابن','Saaban','🧼','साबुन','साद'],
+['ض','ضاد','Zaad','ضیافت','Ziyafat','🍽️','ज़ियाफ़त','ज़ाद'],
+['ط','طوئے','Toy','طوطا','Tota','🦜','तोता','तोए'],
+['ظ','ظوئے','Zoy','ظرف','Zarf','🥣','ज़र्फ़','ज़ोए'],
+['ع','عین','Ain','عینک','Ainak','👓','ऐनक','ऐन'],
+['غ','غین','Ghain','غبارہ','Ghubara','🎈','ग़ुब्बारा','ग़ैन'],
+['ف','فے','Fay','فوارہ','Fawara','⛲','फ़व्वारा','फ़े'],
+['ق','قاف','Qaaf','قلم','Qalam','✏️','क़लम','क़ाफ़'],
+['ک','کاف','Kaaf','کتاب','Kitaab','📕','किताब','काफ़'],
+['گ','گاف','Gaaf','گائے','Gaaye','🐄','गाय','गाफ़'],
+['ل','لام','Laam','لیموں','Leemoon','🍋','लीमूँ','लाम'],
+['م','میم','Meem','مچھلی','Machhli','🐟','मछली','मीम'],
+['ن','نون','Noon','ناک','Naak','👃','नाक','नून'],
+['ں','نون غنہ','Noon ghunna','ماں','Maan','👩','माँ','नून ग़ुन्ना'],
+['و','واؤ','Wao','وقت','Waqt','🕰️','वक़्त','वाओ'],
+['ہ','چھوٹی ہے','Choti Hay','ہاتھی','Haathi','🐘','हाथी','छोटी हे'],
+['ھ','دو چشمی ہے','Do chashmi Hay','پھول','Phool','🌷','फूल','दो चश्मी हे'],
+['ء','ہمزہ','Hamza','آئینہ','Aaina','🪞','आईना','हमज़ा'],
+['ی','چھوٹی یے','Choti Yay','یار','Yaar','👫','यार','छोटी ये'],
+['ے','بڑی یے','Bari Yay','جوتے','Jootay','👟','जूते','बड़ी ये']
+];
+/* Vocabulary: picture, English, Urdu, Roman Urdu, Devanagari pronunciation fallback. */
+const vocabUr = {
+Animals:[
+['🐱','Cat','بلی','Billi','बिल्ली'],['🐶','Dog','کتا','Kutta','कुत्ता'],['🐘','Elephant','ہاتھی','Haathi','हाथी'],['🦁','Lion','شیر','Sher','शेर'],['🐇','Rabbit','خرگوش','Khargosh','ख़रगोश'],['🐄','Cow','گائے','Gaaye','गाय'],['🐦','Bird','پرندہ','Parinda','परिंदा'],['🐟','Fish','مچھلی','Machhli','मछली'],['🐐','Goat','بکری','Bakri','बकरी'],['🦆','Duck','بطخ','Batakh','बतख़']],
+Food:[
+['🍎','Apple','سیب','Saib','सेब'],['🍌','Banana','کیلا','Kela','केला'],['🥭','Mango','آم','Aam','आम'],['🍊','Orange','مالٹا','Malta','माल्टा'],['🍇','Grapes','انگور','Angoor','अंगूर'],['🥛','Milk','دودھ','Doodh','दूध'],['💧','Water','پانی','Paani','पानी'],['🍞','Bread','روٹی','Roti','रोटी'],['🥚','Egg','انڈا','Anda','अंडा'],['🥕','Carrot','گاجر','Gajar','गाजर']],
+Family:[
+['👩','Mother','امی','Ammi','अम्मी'],['👨','Father','ابو','Abbu','अब्बू'],['👧','Sister','بہن','Behen','बहन'],['👦','Brother','بھائی','Bhai','भाई'],['👵','Grandmother','نانی','Naani','नानी'],['👴','Grandfather','نانا','Naana','नाना'],['🧒','Child','بچہ','Bachcha','बच्चा'],['🫂','Friend','دوست','Dost','दोस्त']],
+Body:[
+['👁️','Eye','آنکھ','Aankh','आँख'],['👂','Ear','کان','Kaan','कान'],['👃','Nose','ناک','Naak','नाक'],['👄','Mouth','منہ','Munh','मुँह'],['✋','Hand','ہاتھ','Haath','हाथ'],['🦶','Foot','پاؤں','Paaon','पाँव'],['🦷','Tooth','دانت','Daant','दाँत'],['🧠','Brain','دماغ','Dimaagh','दिमाग़']],
+Nature:[
+['☀️','Sun','سورج','Sooraj','सूरज'],['🌙','Moon','چاند','Chaand','चाँद'],['⭐','Star','ستارہ','Sitaara','सितारा'],['☁️','Cloud','بادل','Baadal','बादल'],['🌧️','Rain','بارش','Baarish','बारिश'],['🌸','Flower','پھول','Phool','फूल'],['🌳','Tree','درخت','Darakht','दरख़्त'],['🍃','Leaf','پتہ','Patta','पत्ता'],['🌈','Rainbow','قوس قزح','Qaus-e-quzah','क़ौस-ए-क़ुज़ह']],
+'My World':[
+['📕','Book','کتاب','Kitaab','किताब'],['✏️','Pencil','پنسل','Pencil','पेंसिल'],['🏡','Home','گھر','Ghar','घर'],['🚗','Car','گاڑی','Gaari','गाड़ी'],['👟','Shoes','جوتے','Jootay','जूते'],['🧼','Soap','صابن','Saaban','साबुन'],['🪥','Toothbrush','برش','Brush','ब्रश'],['⚽','Ball','گیند','Gaind','गेंद'],['🛏️','Bed','بستر','Bistar','बिस्तर'],['🧸','Toy','کھلونا','Khilona','खिलौना']],
+Colors:[
+['🔴','Red','لال','Laal','लाल'],['🟢','Green','سبز','Sabz','सब्ज़'],['🔵','Blue','نیلا','Neela','नीला'],['🟡','Yellow','پیلا','Peela','पीला'],['🟠','Orange','نارنجی','Naaranji','नारंजी'],['🟣','Purple','جامنی','Jaamni','जामनी'],['⚪','White','سفید','Safaid','सफ़ेद'],['⚫','Black','کالا','Kaala','काला'],['🩷','Pink','گلابی','Gulaabi','गुलाबी']],
+Phrases:[
+['👋','Peace be upon you','السلام علیکم','Assalaam-o-alaikum','अस्सलामु अलैकुम'],['😊','And peace be upon you','وعلیکم السلام','Wa-alaikum assalaam','व अलैकुम अस्सलाम'],['🙏','Thank you','شکریہ','Shukriya','शुक्रिया'],['🙂','Please','براہ کرم','Baraah-e-karam','बराह-ए-करम'],['🙋','What is your name?','آپ کا نام کیا ہے؟','Aap ka naam kya hai?','आप का नाम क्या है?'],['💧','I want water','مجھے پانی چاہیے','Mujhe paani chahiye','मुझे पानी चाहिए'],['🫶','I love you','مجھے آپ سے پیار ہے','Mujhe aap se pyaar hai','मुझे आप से प्यार है'],['👋','Goodbye','خدا حافظ','Khuda hafiz','ख़ुदा हाफ़िज़']]
+};
+const numbersUr = [
+['صفر','Sifar','सिफ़र'],['ایک','Aik','एक'],['دو','Do','दो'],['تین','Teen','तीन'],['چار','Chaar','चार'],['پانچ','Paanch','पाँच'],['چھ','Chhay','छः'],['سات','Saat','सात'],['آٹھ','Aath','आठ'],['نو','Nau','नौ'],['دس','Das','दस'],['گیارہ','Gyaarah','ग्यारह'],['بارہ','Baarah','बारह'],['تیرہ','Terah','तेरह'],['چودہ','Chaudah','चौदह'],['پندرہ','Pandrah','पंद्रह'],['سولہ','Solah','सोलह'],['سترہ','Satrah','सत्रह'],['اٹھارہ','Athaarah','अठारह'],['انیس','Unnees','उन्नीस'],['بیس','Bees','बीस']];
+const urNumberData = numbersUr.map((n,i)=>[toUrduNumber(i),String(i),n[0],n[1],n[2]]);
+const urLetterData = lettersUr.map(x=>[x[0],x[2],x[1],x[2],x[7],x[3],x[4],x[5],x[6]]);
+const vocabAll = Object.values(vocabUr).flat();
+const urStatus=()=> {
+ if(!('speechSynthesis' in window))return 'Speech is unavailable on this browser. Roman Urdu is shown on every card.';
+ const voices=speechSynthesis.getVoices();
+ if(voices.some(v=>/^ur([-_]|$)/i.test(v.lang))) return 'Urdu voice ready • اردو آواز';
+ if(voices.some(v=>/^hi([-_]|$)/i.test(v.lang))) return 'Urdu voice not installed: using approximate Hindi pronunciation.';
+ return 'No Urdu voice installed: Roman Urdu pronunciation is spoken approximately. Add an Urdu voice in device settings if available.';
+};
+function speakUr(urdu,roman,hindi){
+ if(!soundEnabled||!('speechSynthesis' in window))return;
+ stopReading();
+ const voices=speechSynthesis.getVoices();
+ const ur=voices.find(v=>/^ur[-_]PK$/i.test(v.lang))||voices.find(v=>/^ur([-_]|$)/i.test(v.lang));
+ const hi=voices.find(v=>/^hi([-_]|$)/i.test(v.lang));
+ const utterance=new SpeechSynthesisUtterance(ur?urdu:(hi&&hindi?hindi:roman));
+ utterance.lang=ur?ur.lang:(hi&&hindi?hi.lang:'en-GB');
+ if(ur||hi&&hindi)utterance.voice=ur||hi;
+ utterance.rate=.77;utterance.pitch=1.03;speechSynthesis.speak(utterance);
+}
+let urMode='letters',urCategory='Animals',urCard=null,urRound=null,urAnswered=false,urPlaying=false;
+const gardenStats=(()=>{try{return JSON.parse(localStorage.getItem('mahbirGardenStatsV1')||'{}')||{};}catch(e){return {};}})();
+function todayKey(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
+function gardenRecord(skill,action){
+ const key=todayKey(),day=gardenStats[key]||(gardenStats[key]={}),item=day[skill]||(day[skill]={learn:0,correct:0,try:0});
+ item[action]=(item[action]||0)+1;
+ try{localStorage.setItem('mahbirGardenStatsV1',JSON.stringify(gardenStats));}catch(e){}
+}
+function currentUrPool(){return urMode==='letters'?urLetterData:urMode==='numbers'?urNumberData:vocabUr[urCategory];}
+function printUrStatus(){const t=gardenEl('ur-voice-status');if(t)t.textContent=urStatus();}
+if('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged',printUrStatus);
+function gardenBtn(label,cls,fn){
+ const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.onclick=fn;return b;
+}
+function renderUr(){
+ const pool=currentUrPool();urPlaying=false;urAnswered=false;
+ gardenEl('ur-quiz').hidden=true;gardenEl('ur-explore').hidden=false;
+ document.querySelectorAll('[data-urmode]').forEach(b=>b.classList.toggle('selected',b.dataset.urmode===urMode));
+ const cats=gardenEl('ur-categories');cats.hidden=urMode!=='words';cats.replaceChildren();
+ if(urMode==='words')Object.keys(vocabUr).forEach(c=>cats.append(gardenBtn(({Animals:'🐾',Food:'🍎',Family:'👪',Body:'✋',Nature:'🌳','My World':'🏡',Colors:'🎨',Phrases:'💬'}[c]||'')+' '+c,'garden-pill '+(c===urCategory?'selected':''),()=>{urCategory=c;renderUr();})));
+ const grid=gardenEl('ur-grid');grid.replaceChildren();
+ pool.forEach((row,i)=>{
+  const button=gardenBtn('', 'garden-tile ur-tile tone-'+(i%5),()=>{showUr(row,true);gardenRecord('Urdu','learn');});
+  const pic=document.createElement('span');pic.className=urMode==='letters'||urMode==='numbers'?'ur-script tile-glyph':'tile-glyph';pic.textContent=row[0];
+  const word=document.createElement('span');word.className='ur-script small-ur';word.lang='ur';word.dir='rtl';word.textContent=row[2];
+  const latin=document.createElement('small');latin.textContent=row[3];button.append(pic,word,latin);grid.append(button);
+ });
+ showUr(pool[0],false);printUrStatus();
+}
+function setUrMode(mode){urMode=mode;renderUr();}
+function showUr(row,play){
+ urCard=row;const isLetter=urMode==='letters',isNumber=urMode==='numbers';
+ gardenEl('ur-big').textContent=isLetter?row[0]:isNumber?row[0]:row[0];gardenEl('ur-big').classList.toggle('ur-script',isLetter||isNumber);
+ gardenEl('ur-example').textContent=isLetter?row[7]+' '+row[5]:isNumber?('★ '.repeat(Math.min(Number(row[1]),10)).trim()+(Number(row[1])>10?' + '+(Number(row[1])-10):'')):row[1];
+ gardenEl('ur-example').classList.toggle('ur-script',isLetter);
+ gardenEl('ur-word').textContent=row[2];gardenEl('ur-roman').textContent=row[3];
+ gardenEl('ur-example-roman').textContent=isLetter?row[6]:'';
+ if(play)hearUr();
+}
+function hearUr(){
+ if(!urCard)return;let r=urCard;
+ if(urMode==='letters')speakUr(r[2]+'۔ '+r[5],r[3]+'. '+r[6],r[4]+'। '+r[8]);
+ else speakUr(r[2],r[3],r[4]);
+}
+function urStep(n){const p=currentUrPool(),i=p.indexOf(urCard);showUr(p[(i+n+p.length)%p.length],true);gardenRecord('Urdu','learn');}
+function beginUrQuiz(){
+ urPlaying=true;urAnswered=false;gardenEl('ur-explore').hidden=true;gardenEl('ur-quiz').hidden=false;
+ const pool=currentUrPool();let row=pick(pool);if(urRound&&pool.length>1&&row===urRound)row=pick(pool.filter(x=>x!==row));urRound=row;
+ const isLetter=urMode==='letters',isNum=urMode==='numbers';
+ gardenEl('ur-question').textContent=isLetter?'Listen and find the letter':isNum?'Listen and find the number':'Listen and find the picture';
+ gardenEl('ur-hint').textContent=isLetter||isNum?row[3]:row[2]+' · '+row[3];
+ gardenEl('ur-feedback').textContent='';gardenEl('ur-next').hidden=true;
+ const options=mix([row,...mix(pool.filter(x=>x!==row)).slice(0,2)]);
+ const grid=gardenEl('ur-answers');grid.replaceChildren();
+ options.forEach((choice,i)=>{const b=gardenBtn(choice[0], 'garden-answer tone-'+i+(isLetter||isNum?' ur-script':''),()=>checkUrAnswer(choice,b));grid.append(b);});
+ hearUrQuestion();
+}
+function hearUrQuestion(){if(urRound)speakUr(urRound[2],urRound[3],urRound[4]);}
+function checkUrAnswer(choice,b){
+ if(urAnswered)return;
+ if(choice===urRound){urAnswered=true;b.classList.add('correct');gardenEl('ur-feedback').textContent='شاباش! Well done!';gardenEl('ur-next').hidden=false;gardenRecord('Urdu','correct');earnStarAndCelebrate('Urdu Explorer! ⭐');speakUr('شاباش','Shabaash','शाबाश');}
+ else{gardenRecord('Urdu','try');b.classList.add('retry');gardenEl('ur-feedback').textContent='Try another one 🌷';hearUrQuestion();}
+}
+function returnUr(){renderUr();}
+const allEnglishWords=vocabAll.filter(r=>r[1].length<16);
+let gameType='picture',gameRound=null,gameLocked=false,memOpen=[],memMatched=0,memToken=0;
+const actionNames={picture:'Picture words',letter:'Letter detective',patterns:'Patterns',odd:'Odd one out',more:'More or less',life:'Little life skills',memory:'Memory match',move:'Move & stretch'};
+const skillIcon={picture:'🖼️',letter:'🔤',patterns:'🧩',odd:'🔎',more:'🍓',life:'🫧',memory:'🎴',move:'🤸'};
+const lifeQuestions=[
+ ['What do we use to brush our teeth?',['🪥','👟','⚽'],0],['What do we use to wash our hands?',['📕','🧼','🧸'],1],['Which one can we drink?',['👟','🧃','🧤'],1],['What helps us stay dry in rain?',['☂️','🍌','🛏️'],0],['What do we wear on our feet?',['🍎','👟','📚'],1],['What do we wear when it is cold?',['🧥','🍦','🧃'],0],['What should we do before crossing a road with a grown-up?',['🏃','👀','😴'],1],['Which food grows on a tree?',['🪥','🧸','🥭'],2],['Where does a fish live?',['🌳','💧','🛏️'],1],['Where should rubbish go?',['🗑️','🛏️','📕'],0]];
+function initPlay(){
+ const choices=gardenEl('play-modes');choices.replaceChildren();
+ Object.keys(actionNames).forEach(k=>choices.append(gardenBtn(skillIcon[k]+' '+actionNames[k],'garden-pill',()=>setGame(k))));
+ setGame('picture',false);
+}
+function setGame(k,read=true){
+ gameType=k;document.querySelectorAll('#play-modes button').forEach(b=>b.classList.toggle('selected',b.textContent.includes(actionNames[k])));
+ newGame(read);
+}
+function newGame(read=true){
+ gameLocked=false;memToken++;memOpen=[];memMatched=0;gardenEl('play-feedback').textContent='';gardenEl('play-next').hidden=true;
+ gardenEl('play-board').replaceChildren();gardenEl('play-visual').replaceChildren();
+ if(gameType==='memory'){startMemory();return;}
+ if(gameType==='move'){startMove(read);return;}
+ let prompt='',visual='',choices=[],answer='';
+ if(gameType==='picture'){
+  const item=pick(allEnglishWords);prompt='Find the '+item[1].toLowerCase();answer=item[0];choices=mix([answer,...mix([...new Set(allEnglishWords.map(x=>x[0]))].filter(x=>x!==answer)).slice(0,2)]);
+ }else if(gameType==='letter'){
+  const a=pick(alphabetData);prompt='Which letter starts '+a.w.toLowerCase()+'?';visual=a.e;answer=a.l;choices=mix([answer,...mix(alphabetData.filter(x=>x!==a)).slice(0,2).map(x=>x.l)]);
+ }else if(gameType==='patterns'){
+  const a=pick(['🍎','🐱','⭐','🟣','🌷','🐟']),b=pick(['🍌','🐶','🌙','🔵','🌻','🦋']);const three=Math.random()<.35;prompt='What comes next?';visual=three?[a,a,b,a,a,'❔'].join(' '):[a,b,a,b,a,'❔'].join(' ');answer=b;choices=mix([a,b,pick(['🍇','🟢','🦁'])]);
+ }else if(gameType==='odd'){
+  const cats=['Animals','Food','Body','Nature','My World'];const a=pick(cats),other=pick(cats.filter(x=>x!==a));prompt='Which one does not belong?';answer=pick(vocabUr[other])[0];choices=mix([answer,...mix(vocabUr[a]).slice(0,2).map(x=>x[0])]);
+ }else if(gameType==='more'){
+  const low=1+Math.floor(Math.random()*4),high=low+1+Math.floor(Math.random()*3),e=pick(['🍓','🐥','⭐']),askMore=Math.random()<.5;prompt=askMore?'Which group has more?':'Which group has fewer?';const label=n=>Array(n).fill(e).join(' ');choices=mix([label(low),label(high)]);answer=label(askMore?high:low);
+ }else{
+  const item=pick(lifeQuestions);prompt=item[0];answer=item[1][item[2]];choices=mix(item[1]);
+ }
+ gameRound={prompt,answer};gardenEl('play-question').textContent=prompt;gardenEl('play-visual').textContent=visual;
+ choices.forEach((x,i)=>{const b=gardenBtn(x,'garden-answer tone-'+i+(gameType==='more'?' group-answer':''),()=>answerPlay(x,b));gardenEl('play-board').append(b);});
+ if(read)speak(prompt,.78,1.06);
+}
+function answerPlay(x,b){
+ if(gameLocked)return;
+ if(x===gameRound.answer){gameLocked=true;b.classList.add('correct');gardenEl('play-feedback').textContent='Wonderful! ⭐';gardenEl('play-next').hidden=false;gardenRecord(actionNames[gameType],'correct');earnStarAndCelebrate('Fantastic! ⭐');speak('Wonderful! You found it!',.84,1.04);}
+ else{gardenRecord(actionNames[gameType],'try');b.classList.add('retry');gardenEl('play-feedback').textContent='Almost! Try another one 🌷';speak('Try another one!',.84,1.04);}
+}
+
+const moveTasks=[['🙌','Reach up towards the sky!'],['🐸','Make three little frog jumps!'],['👏','Clap your hands five times.'],['🦋','Flap your arms like a butterfly.'],['🐢','Take four slow turtle steps.'],['🧘','Take a slow breath in and out.'],['🦶','Stand on one foot with a grown-up nearby.'],['🌳','Stretch your arms like a tree.']];
+function startMove(read){
+ const task=pick(moveTasks);gardenEl('play-question').textContent=task[1];gardenEl('play-visual').textContent=task[0];
+ const done=gardenBtn('✓ I did it!','garden-action',()=>{if(gameLocked)return;gameLocked=true;done.disabled=true;gardenRecord('Move & stretch','correct');gardenEl('play-feedback').textContent='Great moving! 🌷';gardenEl('play-next').hidden=false;earnStarAndCelebrate('Movement Star!');});
+ gardenEl('play-board').append(done);done.style.gridColumn='1 / -1';if(read)speak(task[1],.8);
+}
+
+function playHear(){speak(gardenEl('play-question').textContent,.78,1.03);}
+function startMemory(){
+ const picks=mix(['🍎','🦋','🌸','🐱','🐸','⭐','🍌','🐶']).slice(0,3),cards=mix([...picks,...picks]);
+ gardenEl('play-question').textContent='Find the matching pairs!';
+ cards.forEach((emoji,i)=>{const b=gardenBtn('❔','garden-answer memory-card tone-'+(i%5),()=>flipMemory(b,emoji));b.setAttribute('aria-label','Hidden memory card '+(i+1));gardenEl('play-board').append(b);});
+}
+function flipMemory(b,e){
+ if(gameLocked||b.dataset.open||b.dataset.matched)return;
+ b.textContent=e;b.dataset.open='1';b.setAttribute('aria-label',e);memOpen.push({b,e});if(memOpen.length!==2)return;
+ const token=memToken;gameLocked=true;
+ if(memOpen[0].e===memOpen[1].e){memOpen.forEach(x=>{x.b.dataset.matched='1';x.b.classList.add('correct');});memMatched++;memOpen=[];gameLocked=false;gardenRecord('Memory match','correct');speak('A match!');
+ if(memMatched===3){gardenEl('play-feedback').textContent='All three pairs! ⭐';gardenEl('play-next').hidden=false;earnStarAndCelebrate('Memory Star! ⭐');}}
+ else{gardenRecord('Memory match','try');const pair=memOpen.slice();setTimeout(()=>{if(token!==memToken)return;pair.forEach(x=>{x.b.textContent='❔';delete x.b.dataset.open;x.b.setAttribute('aria-label','Hidden memory card');});memOpen=[];gameLocked=false;},900);}
+}
+let traceSet='English',traceIndex=0,traceStrokes=0,traceDrawing=false,tracePoints=[],traceAwarded=false;
+function traceList(){if(traceSet==='Urdu')return lettersUr.map(x=>({glyph:x[0],name:x[1],roman:x[2],hi:x[7]}));if(traceSet==='Numbers')return Array.from({length:21},(_,i)=>({glyph:String(i),name:String(i)}));if(traceSet==='Shapes')return [{glyph:'○',name:'Circle'},{glyph:'□',name:'Square'},{glyph:'△',name:'Triangle'},{glyph:'♡',name:'Heart'}];return alphabetData.map(x=>({glyph:x.l,name:x.l}));}
+function traceMode(mode){traceSet=mode;traceIndex=0;document.querySelectorAll('[data-trace]').forEach(b=>b.classList.toggle('selected',b.dataset.trace===mode));traceShow(false);}
+function traceShow(hear){const item=traceList()[traceIndex];gardenEl('trace-ghost').textContent=item.glyph;gardenEl('trace-ghost').classList.toggle('ur-script',traceSet==='Urdu');gardenEl('trace-name').textContent=traceSet==='Urdu'?item.name+' · '+item.roman:item.name;gardenEl('trace-position').textContent=(traceIndex+1)+' / '+traceList().length;clearTrace();if(hear)traceHear();}
+function traceHear(){const item=traceList()[traceIndex];if(traceSet==='Urdu')speakUr(item.name,item.roman,item.hi);else speak(item.name,.75);}
+function traceStep(step){traceIndex=(traceIndex+step+traceList().length)%traceList().length;traceShow(true);}
+function clearTrace(){let c=gardenEl('trace-canvas');let ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);traceStrokes=0;traceAwarded=false;gardenEl('trace-feedback').textContent='';}
+function initTrace(){
+ const c=gardenEl('trace-canvas'),ctx=c.getContext('2d');
+ function coords(e){const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height];}
+ c.addEventListener('pointerdown',e=>{e.preventDefault();c.setPointerCapture(e.pointerId);traceDrawing=true;tracePoints=coords(e);ctx.beginPath();ctx.moveTo(...tracePoints);ctx.strokeStyle='#8559ca';ctx.lineWidth=18;ctx.lineCap='round';ctx.lineJoin='round';});
+ c.addEventListener('pointermove',e=>{if(!traceDrawing)return;const f=coords(e);if(Math.hypot(f[0]-tracePoints[0],f[1]-tracePoints[1])>1){ctx.lineTo(...f);ctx.stroke();traceStrokes++;tracePoints=f;}});
+ const end=()=>{traceDrawing=false;ctx.beginPath();};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);traceMode('English');
+}
+function finishTrace(){if(traceAwarded){gardenEl('trace-feedback').textContent='Choose another letter or clear to try again.';return;}if(traceStrokes<8){gardenEl('trace-feedback').textContent='Use your finger to trace the shape first!';return;}traceAwarded=true;gardenRecord('Tracing','correct');earnStarAndCelebrate('Lovely practice! ⭐');gardenEl('trace-feedback').textContent='Great practice! Try the next one.';speak('Great tracing practice!');}
+/* Parent view: daily activity, no identifiers or remote data. */
+function renderGardenProgress(){
+ const list=gardenEl('garden-progress');const days=Object.keys(gardenStats).sort().reverse().slice(0,7);list.replaceChildren();
+ if(!days.length){list.textContent='Complete an Urdu activity, game or tracing practice to see progress here.';return;}
+ days.forEach(day=>{const wrap=document.createElement('article');wrap.className='progress-day';const heading=document.createElement('h3');heading.textContent=day===todayKey()?'Today · '+day:day;wrap.append(heading);Object.entries(gardenStats[day]).forEach(([name,item])=>{const r=document.createElement('div');r.className='progress-row';const label=document.createElement('span');label.textContent=name;const n=document.createElement('strong');n.textContent=(item.correct||0)+' completed · '+(item.learn||0)+' explored';r.append(label,n);wrap.append(r);});list.append(wrap);});
+}
+function initGardenExpansion(){
+ renderUr();initPlay();initTrace();printUrStatus();renderGardenProgress();
+}
 
         // --- App Initialization ---
         window.onload = () => {
@@ -1163,6 +1544,8 @@
             initNumbers();
             initColorsShapes();
             initDrawingPad();
+            initGardenExpansion();
+            initStoryShelf();
             selectStory(0);
             navigateTo('home');
         };
