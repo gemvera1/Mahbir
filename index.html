@@ -392,6 +392,13 @@ button,input,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent
             border-radius: 10px;
         }
 
+/* Karaoke: readable word-by-word highlight, with a non-color cue. */
+#sing-story-btn[hidden]{display:none!important}
+#story-text .story-word{display:inline; border-radius:.2em; box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:color .08s,background-color .08s}
+#story-text .story-word.is-reading{color:#70235e;background:#ffdc79;box-shadow:0 0 0 2px #ffdc79;text-decoration:underline;text-underline-offset:.15em}
+#story-text .story-word.was-read{color:#685b80}
+.song-parent-row{display:flex;flex-direction:column;gap:.4rem;padding:.7rem;background:white;border-radius:1rem;margin-top:.6rem}
+.song-parent-row input[type=file]{max-width:100%;font-size:.95rem}
 /* Expanded preschool UI, preserving the original pastel garden. */
 body{min-width:0;color:#51434e}
 header{position:sticky;top:0;z-index:40}
@@ -895,6 +902,7 @@ html.mahbir-standalone .garden-mobile-nav{padding-bottom:calc(.5rem + env(safe-a
                 <p id="story-playback-status" role="status" aria-live="polite" class="voice-status text-center mt-3">Tap Read to Me to listen.</p>
                 <!-- Read Controls -->
                 <div class="mt-6 flex flex-wrap justify-center gap-4">
+                    <button id="sing-story-btn" onclick="playSingingStory()" hidden class="btn-bounce bg-sunbeam border-4 border-sunbeam-dark rounded-full px-8 py-3.5 text-xl sm:text-2xl font-bold text-cocoa shadow-bubbly-yellow flex items-center gap-2">🎵 Sing Along!</button>
                     <button id="read-story-btn" onclick="readCurrentStory()" class="btn-bounce bg-mint border-4 border-mint-dark rounded-full px-8 py-3.5 text-xl sm:text-2xl font-bold text-cocoa shadow-bubbly-green flex items-center gap-2">
                         <span>▶️</span> Read to Me!
                     </button>
@@ -996,6 +1004,11 @@ html.mahbir-standalone .garden-mobile-nav{padding-bottom:calc(.5rem + env(safe-a
     <div id="parent-dashboard" hidden>
     <div class="parent-header"><div><h2>Parent Mode</h2><p>Mahbir's learning and practice history</p></div><button class="garden-action" onclick="navigateTo('home')">🔒 Exit Parent Mode</button></div>
     <div class="parent-metrics"><div><strong id="parent-stars">0</strong><span>Stars earned</span></div><div><strong id="parent-days">0</strong><span>Active days</span></div><div><strong id="parent-completed">0</strong><span>Activities completed</span></div><div><strong id="parent-explored">0</strong><span>Items explored</span></div></div>
+    <h3 class="parent-heading">Nursery rhyme recordings</h3>
+    <div class="parent-reset"><p>Choose a sung MP3 or M4A you have permission to use. Use a recording of one verse with no long introduction. It stays on this device and replaces the online or spoken version for sing-along. Word timing is approximate until a recording is individually aligned.</p>
+    <div class="song-parent-row"><label for="song-file-0"><strong>Twinkle, Twinkle, Little Star</strong></label><input type="file" id="song-file-0" accept="audio/*,.mp3,.m4a" onchange="saveSongFile(0,this)"><p id="song-file-status-0" class="voice-status" role="status">Online public-domain singing version available.</p><button class="garden-action" onclick="removeSongFile(0)">Use default</button></div>
+    <div class="song-parent-row"><label for="song-file-1"><strong>Baa, Baa, Black Sheep</strong></label><input type="file" id="song-file-1" accept="audio/*,.mp3,.m4a" onchange="saveSongFile(1,this)"><p id="song-file-status-1" class="voice-status" role="status">No sung recording added yet.</p><button class="garden-action" onclick="removeSongFile(1)">Use default</button></div>
+    <p class="voice-status">Twinkle singing: <a href="https://commons.wikimedia.org/wiki/File:Twinkle_Twinkle_Little_Star_-_sung_with_full_lyrics.ogg" target="_blank" rel="noopener noreferrer" class="underline">Derrick Coetzee, CC0</a>. First verse only in the sing-along player. The archived recording needs an internet connection.</p></div>
     <h3 class="parent-heading">Recent practice</h3><div id="garden-progress" class="mt-4 text-left"></div>
     <div class="parent-reset"><h3>Reset learning progress</h3><p>Start fresh by removing all Mahbir stars and practice history saved on this browser. Lessons and Urdu audio will remain available.</p><button class="parent-danger" onclick="openParentReset()">Reset progress</button>
     <form id="parent-reset-form" class="parent-form" hidden><label for="parent-reset-answer">Type RESET to permanently clear this device's progress.</label><input id="parent-reset-answer" type="text" autocomplete="off" placeholder="RESET" required><div class="garden-actions"><button type="button" class="garden-action" onclick="closeParentReset()">Cancel</button><button type="submit" class="parent-danger">Yes, reset all progress</button></div></form><p id="parent-reset-message" role="status"></p></div>
@@ -1665,72 +1678,129 @@ function setStoryLanguage(lang){storyLanguage=lang;document.getElementById('stor
             const s = storiesData[idx];
             document.getElementById('story-visual').textContent = s.emoji;
             document.getElementById('story-title').textContent = s.title;
-            document.getElementById('story-text').textContent = s.text;
+            renderStoryWords(s);
+            updateSongControls();
              for(const id of ['story-title','story-text']){const el=document.getElementById(id);el.dir=s.lang==='ur'?'rtl':'ltr';el.lang=s.lang||'en';el.classList.toggle('ur-script',s.lang==='ur');}
         }
 
-        function storyStatus(text) {
-            const status = document.getElementById('story-playback-status');
-            if(status)status.textContent=text;
+        // Source is a verified CC0 human vocal recording, not a commercial recording.
+        const publicTwinkle='https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4f/Twinkle_Twinkle_Little_Star_-_sung_with_full_lyrics.ogg/Twinkle_Twinkle_Little_Star_-_sung_with_full_lyrics.ogg.mp3';
+        const defaultTwinkleOgg='https://upload.wikimedia.org/wikipedia/commons/4/4f/Twinkle_Twinkle_Little_Star_-_sung_with_full_lyrics.ogg';
+        const songFiles={};
+        let storyWords=[],storyHighlightFrame=0,lastWord=-1;
+        function songDB(){
+            return new Promise((resolve,reject)=>{
+                if(!window.indexedDB){reject(new Error('Storage unavailable'));return;}
+                const req=indexedDB.open('mahbir-songs-v1',1);
+                req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('songs'))req.result.createObjectStore('songs');};
+                req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+            });
         }
-        function stopStoryPlayback() {
-            const audio = document.getElementById('story-player');
-            if(!audio)return;
-            audio.onplaying=null;audio.onended=null;audio.onerror=null;
+        async function writeSongFile(idx,file){
+            const db=await songDB();
+            return new Promise((resolve,reject)=>{const tx=db.transaction('songs','readwrite');const st=tx.objectStore('songs');if(file)st.put(file,idx);else st.delete(idx);tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error);};});
+        }
+        function setSongFile(idx,file){
+            if(songFiles[idx])URL.revokeObjectURL(songFiles[idx].url);
+            if(file)songFiles[idx]={file,url:URL.createObjectURL(file)};else delete songFiles[idx];
+            const note=document.getElementById('song-file-status-'+idx);
+            if(note)note.textContent=file?'Saved on this device: '+(file.name||'Sung recording'):idx===0?'Online public-domain singing version available.':'No sung recording added yet.';
+            updateSongControls();
+        }
+        async function loadSongFiles(){
+            try{const db=await songDB();const tx=db.transaction('songs','readonly');[0,1].forEach(i=>{const r=tx.objectStore('songs').get(i);r.onsuccess=()=>{if(r.result)setSongFile(i,r.result);};});tx.oncomplete=()=>db.close();}catch(e){}
+        }
+        async function saveSongFile(idx,input){
+            if(!parentUnlocked)return;
+            const f=input.files&&input.files[0];if(!f)return;
+            const note=document.getElementById('song-file-status-'+idx);
+            if(f.size>25*1024*1024){note.textContent='Please choose an audio file under 25 MB.';input.value='';return;}
+            stopReading();
+            try{await writeSongFile(idx,f);setSongFile(idx,f);}catch(e){setSongFile(idx,f);note.textContent='Available for this session only; this device could not save the recording.';}
+            input.value='';
+        }
+        async function removeSongFile(idx){
+            if(!parentUnlocked)return;stopReading();try{await writeSongFile(idx,null);}catch(e){}setSongFile(idx,null);
+        }
+        function renderStoryWords(story){
+            const box=document.getElementById('story-text');box.textContent='';storyWords=[];
+            story.text.split(/(\s+)/).forEach(w=>{
+                if(!w)return;if(/^\s+$/.test(w)){box.appendChild(document.createTextNode(w));return;}
+                const el=document.createElement('span');el.className='story-word';el.textContent=w;box.appendChild(el);storyWords.push(el);
+            });lastWord=-1;
+        }
+        function updateSongControls(){
+            const btn=document.getElementById('sing-story-btn');if(!btn)return;
+            btn.hidden=currentStoryIdx>1;
+            btn.textContent='🎵 Sing Along!';
+            const read=document.getElementById('read-story-btn');if(read)read.innerHTML=currentStoryIdx<=1?'<span>📖</span> Read Words':'<span>▶️</span> Read to Me!';
+        }
+        function clearStoryHighlight(){
+            cancelAnimationFrame(storyHighlightFrame);storyHighlightFrame=0;lastWord=-1;
+            storyWords.forEach(el=>{el.classList.remove('is-reading','was-read');el.removeAttribute('aria-current');});
+        }
+        function storyStatus(text){const status=document.getElementById('story-playback-status');if(status)status.textContent=text;}
+        function stopStoryPlayback(){
+            const audio=document.getElementById('story-player');if(!audio)return;
+            audio.onplaying=null;audio.onended=null;audio.onerror=null;audio.ontimeupdate=null;
             audio.dataset.session=String(Number(audio.dataset.session||0)+1);
             try{audio.pause();}catch(e){}
-            const button=document.getElementById('read-story-btn');
-            if(button)button.removeAttribute('aria-busy');
-            storyStatus('Tap Read to Me to listen.');
+            clearStoryHighlight();
+            ['read-story-btn','sing-story-btn'].forEach(id=>{const btn=document.getElementById(id);if(btn)btn.removeAttribute('aria-busy');});
+            storyStatus(currentStoryIdx<=1?'Tap Sing Along or Read Words.':'Tap Read to Me to listen.');
         }
-        function recordStoryPlay(story) {
-            gardenRecord(story.lang==='ur'?'Urdu stories':'English stories','learn');
-            earnStarAndCelebrate('Story Time Star! 📖');
+        function recordStoryPlay(story){gardenRecord(story.lang==='ur'?'Urdu stories':'English stories','learn');earnStarAndCelebrate('Story Time Star! 📖');}
+        function wordWeights(song,story){
+            // For nursery rhymes, use the syllable/beat length of the printed verse.
+            if(song&&currentStoryIdx===0)return [2,2,2,2,1,1,2,1,1,2,1,2,1,1,1,2,1,1,2,1,1,2,2,2,2,2,1,1,2,1,1,2];
+            return storyWords.map(el=>{const w=el.textContent;return Math.max(1,.55+w.replace(/[^a-zA-Z]/g,'').length*.19)+(/[.!?]$/.test(w)?1.0:/[,;:]$/.test(w)?.45:0);});
         }
-        function readCurrentStory() {
+        function startWordHighlight(audio,session,story,song,publicSong){
+            const weights=wordWeights(song,story);
+            const total=weights.reduce((a,b)=>a+b,0);
+            const frame=()=>{
+                if(audio.dataset.session!==session||audio.paused)return;
+                const duration=audio.duration;
+                if(Number.isFinite(duration)&&duration>0){
+                    const start=song?0:Math.min(3.5,Math.max(.6,story.title.split(/\s+/).length*.36+.4));
+                    const end=publicSong?duration/5:duration;
+                    const t=audio.currentTime;
+                    if(publicSong&&t>=end){audio.pause();clearStoryHighlight();storyStatus('Finished! Tap Sing Along again.');return;}
+                    const p=Math.max(0,Math.min(.999999,(t-start)/Math.max(.1,end-start)))*total;
+                    let n=-1,sum=0;
+                    if(t>=start){for(let i=0;i<weights.length;i++){sum+=weights[i];if(p<sum){n=i;break;}}}
+                    if(n!==lastWord){storyWords.forEach((el,i)=>{el.classList.toggle('is-reading',i===n);el.classList.toggle('was-read',i<n);if(i===n)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');});lastWord=n;}
+                }
+                storyHighlightFrame=requestAnimationFrame(frame);
+            };
+            cancelAnimationFrame(storyHighlightFrame);storyHighlightFrame=requestAnimationFrame(frame);
+        }
+        function playStoryMedia(src,song,publicSong,fallback){
+            const s=storiesData[currentStoryIdx],audio=document.getElementById('story-player'),button=document.getElementById(song?'sing-story-btn':'read-story-btn');
+            const session=audio.dataset.session;let rewarded=false,failed=false;
+            const active=()=>audio.dataset.session===session;
+            const fail=()=>{if(!active()||failed)return;failed=true;button.removeAttribute('aria-busy');clearStoryHighlight();if(fallback){playStoryMedia(fallback,song,publicSong,null);return;}storyStatus(song?'The singing recording could not load. Check internet or add a recording in Parent Mode.':'Audio could not start. Tap Read to Me again and check your media volume.');};
+            audio.onplaying=()=>{if(!active()||failed)return;button.removeAttribute('aria-busy');storyStatus(song?'🎵 Sing along with the highlighted words!':'🎧 Follow the highlighted words!');if(!rewarded){rewarded=true;recordStoryPlay(s);}startWordHighlight(audio,session,s,song,publicSong);};
+            audio.onended=()=>{if(active()){button.removeAttribute('aria-busy');clearStoryHighlight();storyStatus('Finished! Tap to listen again.');}};
+            audio.onerror=fail;button.setAttribute('aria-busy','true');storyStatus('Getting the audio ready…');
+            try{if(audio.getAttribute('src')!==src){audio.src=src;audio.load();}else{try{audio.currentTime=0;}catch(e){}}const play=audio.play();if(play&&typeof play.catch==='function')play.catch(fail);}catch(e){fail();}
+        }
+        function playSingingStory(){
+            if(!soundEnabled){storyStatus('Sound is off. Tap the speaker at the top.');return;}
+            stopReading();
+            if(songFiles[currentStoryIdx]){playStoryMedia(songFiles[currentStoryIdx].url,true,false,null);return;}
+            if(currentStoryIdx===0){playStoryMedia(publicTwinkle,true,true,defaultTwinkleOgg);return;}
+            storyStatus('Ask a grown-up to add the sung Baa Baa Black Sheep recording in Parent Mode.');
+        }
+        function readCurrentStory(){
             const s=storiesData[currentStoryIdx];
             if(!soundEnabled){storyStatus('Sound is off. Tap the speaker at the top to turn it on.');return;}
             stopReading();
             if(s.lang==='ur'){
-                if(!hasUrAudio(s.text)){
-                    storyStatus('Urdu story audio needs an Urdu voice on this device. Ask a grown-up to read it with you.');
-                    return;
-                }
-                speakUr(s.text,s.roman,s.hi);
-                storyStatus('Listening in Urdu…');
-                recordStoryPlay(s);
-                return;
+                if(!hasUrAudio(s.text)){storyStatus('Urdu story audio needs an Urdu voice on this device. Ask a grown-up to read it with you.');return;}
+                speakUr(s.text,s.roman,s.hi);storyStatus('Listening in Urdu…');recordStoryPlay(s);return;
             }
-            const audio=document.getElementById('story-player');
-            const button=document.getElementById('read-story-btn');
-            const src='story-audio/story-'+currentStoryIdx+'.mp3';
-            const session=audio.dataset.session;
-            let rewarded=false,failed=false;
-            const active=()=>audio.dataset.session===session;
-            const fail=()=>{
-                if(!active()||failed)return;
-                failed=true;
-                button.removeAttribute('aria-busy');
-                storyStatus('Audio could not start. Tap Read to Me again and check your media volume.');
-            };
-            audio.onplaying=()=>{
-                if(!active()||failed)return;
-                button.removeAttribute('aria-busy');
-                storyStatus('🎧 Listening…');
-                if(!rewarded){rewarded=true;recordStoryPlay(s);}
-            };
-            audio.onended=()=>{
-                if(active()){button.removeAttribute('aria-busy');storyStatus('Finished! Tap Read to Me to listen again.');}
-            };
-            audio.onerror=fail;
-            button.setAttribute('aria-busy','true');
-            storyStatus('Getting the audio ready…');
-            try{
-                if(audio.getAttribute('src')!==src){audio.src=src;audio.load();}
-                else{try{audio.currentTime=0;}catch(e){}}
-                const play=audio.play();
-                if(play&&typeof play.catch==='function')play.catch(fail);
-            }catch(e){fail();}
+            playStoryMedia('story-audio/story-'+currentStoryIdx+'.mp3',false,false,null);
         }
 
 
@@ -2062,7 +2132,7 @@ function initGardenExpansion(){
             safeInit('Drawing',initDrawingPad);
             safeInit('New lessons',initGardenExpansion);
             safeInit('Stories',initStoryShelf);
-            safeInit('Story selection',function(){selectStory(0);});
+            safeInit('Story selection',function(){selectStory(0);});safeInit('Song recordings',loadSongFiles);
             safeInit('Home',function(){navigateTo('home');});
         }
         startMahbir();

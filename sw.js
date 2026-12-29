@@ -1,5 +1,5 @@
 /* Mahbir PWA: offline core, online-first updates, device-local progress. */
-const CACHE='mahbir-app-v2';
+const CACHE='mahbir-app-v3';
 const ROOT=new URL('./',self.location.href);
 const FILES=['index.html','manifest.webmanifest','mahbir-portrait.jpeg','app-icon-192.png','app-icon-maskable.png','apple-touch-icon.png','urdu-audio-1.js','urdu-audio-2.js','urdu-audio-3.js','urdu-audio-4.js','story-audio/story-0.mp3','story-audio/story-1.mp3','story-audio/story-2.mp3','story-audio/story-3.mp3','story-audio/story-4.mp3','story-audio/story-5.mp3','story-audio/story-6.mp3'];
 const urls=FILES.map(file=>new URL(file,ROOT).href);
