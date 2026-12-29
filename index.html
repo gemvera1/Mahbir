@@ -891,6 +891,8 @@ html.mahbir-standalone .garden-mobile-nav{padding-bottom:calc(.5rem + env(safe-a
                 <div id="story-text" class="text-xl sm:text-2xl leading-relaxed font-medium text-cocoa/90 max-w-2xl mx-auto whitespace-pre-line bg-vanilla rounded-3xl p-5 border-2 border-sunbeam">
                 </div>
 
+                <audio id="story-player" preload="none" playsinline webkit-playsinline hidden></audio>
+                <p id="story-playback-status" role="status" aria-live="polite" class="voice-status text-center mt-3">Tap Read to Me to listen.</p>
                 <!-- Read Controls -->
                 <div class="mt-6 flex flex-wrap justify-center gap-4">
                     <button id="read-story-btn" onclick="readCurrentStory()" class="btn-bounce bg-mint border-4 border-mint-dark rounded-full px-8 py-3.5 text-xl sm:text-2xl font-bold text-cocoa shadow-bubbly-green flex items-center gap-2">
@@ -1077,6 +1079,7 @@ html.mahbir-standalone .garden-mobile-nav{padding-bottom:calc(.5rem + env(safe-a
 
         function stopReading() {
             stopGardenAudio();
+            stopStoryPlayback();
             try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
         }
 
@@ -1666,12 +1669,68 @@ function setStoryLanguage(lang){storyLanguage=lang;document.getElementById('stor
              for(const id of ['story-title','story-text']){const el=document.getElementById(id);el.dir=s.lang==='ur'?'rtl':'ltr';el.lang=s.lang||'en';el.classList.toggle('ur-script',s.lang==='ur');}
         }
 
-        function readCurrentStory() {
-            const s = storiesData[currentStoryIdx];
-            if(s.lang==='ur')speakUr(s.text,s.roman,s.hi);
-            else speak(`${s.title}. ${s.text.replace(/\n/g, ' ')}`, 0.83, 1.08);
-            gardenRecord(s.lang==='ur'?'Urdu stories':'English stories','learn');
+        function storyStatus(text) {
+            const status = document.getElementById('story-playback-status');
+            if(status)status.textContent=text;
+        }
+        function stopStoryPlayback() {
+            const audio = document.getElementById('story-player');
+            if(!audio)return;
+            audio.onplaying=null;audio.onended=null;audio.onerror=null;
+            audio.dataset.session=String(Number(audio.dataset.session||0)+1);
+            try{audio.pause();}catch(e){}
+            const button=document.getElementById('read-story-btn');
+            if(button)button.removeAttribute('aria-busy');
+            storyStatus('Tap Read to Me to listen.');
+        }
+        function recordStoryPlay(story) {
+            gardenRecord(story.lang==='ur'?'Urdu stories':'English stories','learn');
             earnStarAndCelebrate('Story Time Star! 📖');
+        }
+        function readCurrentStory() {
+            const s=storiesData[currentStoryIdx];
+            if(!soundEnabled){storyStatus('Sound is off. Tap the speaker at the top to turn it on.');return;}
+            stopReading();
+            if(s.lang==='ur'){
+                if(!hasUrAudio(s.text)){
+                    storyStatus('Urdu story audio needs an Urdu voice on this device. Ask a grown-up to read it with you.');
+                    return;
+                }
+                speakUr(s.text,s.roman,s.hi);
+                storyStatus('Listening in Urdu…');
+                recordStoryPlay(s);
+                return;
+            }
+            const audio=document.getElementById('story-player');
+            const button=document.getElementById('read-story-btn');
+            const src='story-audio/story-'+currentStoryIdx+'.mp3';
+            const session=audio.dataset.session;
+            let rewarded=false,failed=false;
+            const active=()=>audio.dataset.session===session;
+            const fail=()=>{
+                if(!active()||failed)return;
+                failed=true;
+                button.removeAttribute('aria-busy');
+                storyStatus('Audio could not start. Tap Read to Me again and check your media volume.');
+            };
+            audio.onplaying=()=>{
+                if(!active()||failed)return;
+                button.removeAttribute('aria-busy');
+                storyStatus('🎧 Listening…');
+                if(!rewarded){rewarded=true;recordStoryPlay(s);}
+            };
+            audio.onended=()=>{
+                if(active()){button.removeAttribute('aria-busy');storyStatus('Finished! Tap Read to Me to listen again.');}
+            };
+            audio.onerror=fail;
+            button.setAttribute('aria-busy','true');
+            storyStatus('Getting the audio ready…');
+            try{
+                if(audio.getAttribute('src')!==src){audio.src=src;audio.load();}
+                else{try{audio.currentTime=0;}catch(e){}}
+                const play=audio.play();
+                if(play&&typeof play.catch==='function')play.catch(fail);
+            }catch(e){fail();}
         }
 
 
