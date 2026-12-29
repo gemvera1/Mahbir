@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mahbir | Little Star Learning Garden</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka for friendly, rounded preschool typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        rounded: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        blush: '#FFD6E0',
+                        'blush-dark': '#FF8FAB',
+                        vanilla: '#FFF9EC',
+                        mint: '#D4F5DD',
+                        'mint-dark': '#72C68B',
+                        skysoft: '#D4EEFF',
+                        'skysoft-dark': '#6BB5F0',
+                        lavender: '#E6D9FF',
+                        'lavender-dark': '#A987F5',
+                        sunbeam: '#FFF0B8',
+                        'sunbeam-dark': '#F7C948',
+                        cocoa: '#5C4B51',
+                    },
+                    boxShadow: {
+                        'bubbly': '0 6px 0 rgba(92, 75, 81, 0.12)',
+                        'bubbly-sm': '0 4px 0 rgba(92, 75, 81, 0.12)',
+                        'bubbly-pink': '0 6px 0 #F48FB1',
+                        'bubbly-blue': '0 6px 0 #64B5F6',
+                        'bubbly-green': '0 6px 0 #81C784',
+                        'bubbly-purple': '0 6px 0 #B39DDB',
+                        'bubbly-yellow': '0 6px 0 #FFD54F',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #FFF9EC;
+            color: #5C4B51;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        /* Subtle polka dot background pattern */
+        .bg-polka {
+            background-image: radial-gradient(#FFD6E0 2.5px, transparent 2.5px), radial-gradient(#E6D9FF 2.5px, #FFF9EC 2.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+4
+        /* Bouncy button press feedback */
+        .btn-bounce {
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+        }
+        .btn-bounce:active {
+            transform: translateY(4px) scale(0.97);
+            box-shadow: 0 2px 0 rgba(92, 75, 81, 0.12) !important;
+        }
+
+        /* Fun pop animation */
+        @keyframes popIn {
+            0% { transform: scale(0.6); opacity: 0; }
+            70% { transform: scale(1.12); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Gentle float animation */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+
+        /* Twinkle animation for stars */
+        @keyframes twinkle {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.25) rotate(12deg); opacity: 0.8; }
+        }
+        .animate-twinkle {
+            animation: twinkle 1.8s ease-in-out infinite;
+        }
+
+        /* Wiggle on tap */
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-10deg) scale(1.1); }
+            75% { transform: rotate(10deg) scale(1.1); }
+        }
+        .animate-wiggle {
+            animation: wiggle 0.45s ease-in-out;
+        }
+
+        /* Confetti canvas overlay */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Drawing canvas styling */
+        #drawing-canvas {
+            touch-action: none;
+            cursor: crosshair;
+            background-color: #FFFFFF;
+        }
+
+        /* Custom scrollbar for smooth aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9EC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFD6E0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-polka min-h-screen flex flex-col pb-24 md:pb-8">
+
+    <!-- Confetti Celebration Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Floating Top Header -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-blush px-4 py-2.5 shadow-sm">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+            <!-- Logo / Home Trigger -->
+            <button onclick="navigateTo('home')" class="flex items-center gap-2 btn-bounce bg-vanilla border-2 border-blush rounded-full px-3 py-1.5 shadow-bubbly-sm">
+                <span class="text-2xl sm:text-3xl animate-twinkle">🌟</span>
+                <span class="text-lg sm:text-2xl font-bold text-blush-dark tracking-wide">Mahbir</span>
+            </button>
+
+            <!-- Star Jar Counter Pill -->
+            <div class="flex items-center gap-2">
+                <button onclick="showStarJarModal()" class="btn-bounce flex items-center gap-1.5 bg-sunbeam border-2 border-sunbeam-dark rounded-full px-3.5 py-1.5 shadow-bubbly-yellow" aria-label="Open Star Jar">
+                    <span class="text-xl sm:text-2xl">⭐</span>
+                    <span id="header-star-count" class="text-lg sm:text-xl font-bold text-cocoa">0</span>
+                    <span class="hidden sm:inline text-sm font-semibold text-cocoa/80 ml-1">Stars</span>
+                </button>
+
+                <!-- Mute / Unmute Audio Toggle -->
+                <button id="sound-toggle-btn" onclick="toggleSound()" class="btn-bounce flex items-center justify-center bg-skysoft border-2 border-skysoft-dark rounded-full w-11 h-11 sm:w-12 sm:h-12 text-xl sm:text-2xl shadow-bubbly-blue" aria-label="Toggle Sound">
+                    🔊
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Desktop / Tablet Top Navigation Bar -->
+    <nav class="hidden md:flex justify-center gap-3 mt-4 px-4 max-w-5xl mx-auto w-full">
+        <button onclick="navigateTo('home')" data-nav="home" class="nav-pill btn-bounce flex items-center gap-2 px-4 py-2 rounded-2xl border-2 font-bold text-base bg-white border-blush text-cocoa shadow-bubbly-sm">
+            <span class="text-xl">🏡</span> Home
+        </button>
+        <button onclick="navigateTo('abc')" data-nav="abc" class="nav-pill btn-bounce flex items-center gap-2 px-4 py-2 rounded-2xl border-2 font-bold text-base bg-white border-blush text-cocoa shadow-bubbly-sm">
+            <span class="text-xl">🔤</span> ABCs
+        </button>
+        <button onclick="navigateTo('numbers')" data-nav="numbers" class="nav-pill btn-bounce flex items-center gap-2 px-4 py-2 rounded-2xl border-2 font-bold text-base bg-white border-mint-dark text-cocoa shadow-bubbly-sm">
+            <span class="text-xl">🍓</span> Numbers
+        </button>
+        <button onclick="navigateTo('colors')" data-nav="colors" class="nav-pill btn-bounce flex items-center gap-2 px-4 py-2 rounded-2xl border-2 font-bold text-base bg-white border-lavender-dark text-cocoa shadow-bubbly-sm">
+            <span class="text-xl">🎨</span> Colors
+        </button>
+        <button onclick="navigateTo('draw')" data-nav="draw" class="nav-pill btn-bounce flex items-center gap-2 px-4 py-2 rounded-2xl border-2 font-bold text-base bg-white border-skysoft-dark text-cocoa shadow-bubbly-sm">
+            <span class="text-xl">🖍️</span> Draw
+        </button>
+        <button onclick="navigateTo('stories')" data-nav="stories" class="nav-pill btn-bounce flex items-center gap-2 px-4 py-2 rounded-2xl border-2 font-bold text-base bg-white border-sunbeam-dark text-cocoa shadow-bubbly-sm">
+            <span class="text-xl">📖</span> Stories
+        </button>
+    </nav>
+
+    <!-- Main Dynamic Content Area -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+        <!-- ============================================
+             1. HOME / WELCOME HUB
+        ============================================= -->
+        <section id="section-home" class="page-section space-y-6 animate-pop">
+            <!-- Hero Greeting Banner -->
+            <div class="bg-white/95 rounded-[2rem] border-4 border-blush p-5 sm:p-8 shadow-bubbly text-center relative overflow-hidden">
+                <div class="text-5xl sm:text-6xl mb-2 animate-float inline-block">🌈</div>
+                <h1 class="text-3xl sm:text-5xl font-bold text-blush-dark tracking-tight mb-2">
+                    Let's Play & Learn!
+                </h1>
+                <p class="text-lg sm:text-xl text-cocoa/80 font-medium max-w-lg mx-auto">
+                    Tap any picture below to start a fun adventure and fill your Star Jar!
+                </p>
+
+                <!-- Mini Star Jar Preview -->
+                <div onclick="showStarJarModal()" class="mt-5 inline-flex items-center gap-4 bg-vanilla border-4 border-sunbeam-dark rounded-3xl px-5 py-3 shadow-bubbly-yellow cursor-pointer btn-bounce">
+                    <div class="relative w-14 h-16 flex items-end justify-center">
+                        <!-- Simple SVG Star Jar -->
+                        <svg viewBox="0 0 64 76" class="w-full h-full">
+                            <!-- Lid -->
+                            <rect x="16" y="4" width="32" height="10" rx="4" fill="#FF8FAB" stroke="#5C4B51" stroke-width="3"/>
+                            <!-- Jar Body -->
+                            <path d="M14 14 H50 L54 62 Q54 72 44 72 H20 Q10 72 10 62 Z" fill="#FFFFFF" stroke="#5C4B51" stroke-width="3.5"/>
+                            <!-- Gloss -->
+                            <path d="M18 22 Q16 40 18 56" fill="none" stroke="#D4EEFF" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <div id="jar-mini-stars" class="absolute bottom-2 flex flex-wrap-reverse justify-center w-10 text-[10px] leading-none">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-sm font-bold text-sunbeam-dark uppercase tracking-wider">My Star Jar</div>
+                        <div class="text-xl sm:text-2xl font-bold text-cocoa"><span id="home-star-count">0</span> / 20 Stars</div>
+                        <div class="text-xs sm:text-sm text-cocoa/70 font-medium">Tap to see your stars!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Big Colorful Activity Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <!-- ABC Card -->
+                <button onclick="navigateTo('abc')" class="btn-bounce bg-blush border-4 border-blush-dark rounded-[2rem] p-6 shadow-bubbly-pink flex flex-col items-center text-center group">
+                    <div class="w-24 h-24 rounded-full bg-white flex items-center justify-center text-5xl mb-3 shadow-inner group-hover:scale-110 transition-transform">
+                        🍎
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-cocoa">ABC Adventure</h2>
+                    <p class="text-base font-medium text-cocoa/80 mt-1">Learn A to Z with cute friends!</p>
+                </button>
+
+                <!-- Number Garden Card -->
+                <button onclick="navigateTo('numbers')" class="btn-bounce bg-mint border-4 border-mint-dark rounded-[2rem] p-6 shadow-bubbly-green flex flex-col items-center text-center group">
+                    <div class="w-24 h-24 rounded-full bg-white flex items-center justify-center text-5xl mb-3 shadow-inner group-hover:scale-110 transition-transform">
+                        🍓
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-cocoa">Number Garden</h2>
+                    <p class="text-base font-medium text-cocoa/80 mt-1">Count 1 to 10 & play a game!</p>
+                </button>
+
+                <!-- Colors & Shapes Card -->
+                <button onclick="navigateTo('colors')" class="btn-bounce bg-lavender border-4 border-lavender-dark rounded-[2rem] p-6 shadow-bubbly-purple flex flex-col items-center text-center group">
+                    <div class="w-24 h-24 rounded-full bg-white flex items-center justify-center text-5xl mb-3 shadow-inner group-hover:scale-110 transition-transform">
+                        🎨
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-cocoa">Colors & Shapes</h2>
+                    <p class="text-base font-medium text-cocoa/80 mt-1">Explore bright colors & shapes!</p>
+                </button>
+
+                <!-- Drawing Pad Card -->
+                <button onclick="navigateTo('draw')" class="btn-bounce bg-skysoft border-4 border-skysoft-dark rounded-[2rem] p-6 shadow-bubbly-blue flex flex-col items-center text-center group">
+                    <div class="w-24 h-24 rounded-full bg-white flex items-center justify-center text-5xl mb-3 shadow-inner group-hover:scale-110 transition-transform">
+                        🖍️
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-cocoa">Cozy Drawing Pad</h2>
+                    <p class="text-base font-medium text-cocoa/80 mt-1">Paint & stamp cute stickers!</p>
+                </button>
+
+                <!-- Rhyme & Story Corner Card -->
+                <button onclick="navigateTo('stories')" class="btn-bounce bg-sunbeam border-4 border-sunbeam-dark rounded-[2rem] p-6 shadow-bubbly-yellow flex flex-col items-center text-center group sm:col-span-2 lg:col-span-2">
+                    <div class="w-24 h-24 rounded-full bg-white flex items-center justify-center text-5xl mb-3 shadow-inner group-hover:scale-110 transition-transform">
+                        📖
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-cocoa">Rhyme & Story Corner</h2>
+                    <p class="text-base font-medium text-cocoa/80 mt-1">Listen to sweet rhymes and kitten stories!</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- ============================================
+             2. ABC ADVENTURE
+        ============================================= -->
+        <section id="section-abc" class="page-section hidden space-y-5">
+            <div class="bg-white/95 rounded-[2rem] border-4 border-blush-dark p-4 sm:p-6 shadow-bubbly-pink text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold text-blush-dark">ABC Adventure</h2>
+                <p class="text-base sm:text-lg text-cocoa/80 font-medium">Tap any letter to hear it say hello!</p>
+
+                <!-- Featured Spotlight Card -->
+                <div id="abc-spotlight" onclick="speakCurrentABC()" class="mt-4 mx-auto max-w-md bg-vanilla border-4 border-blush rounded-[2rem] p-6 flex items-center justify-center gap-6 cursor-pointer btn-bounce shadow-bubbly">
+                    <div id="abc-spot-letter" class="text-6xl sm:text-7xl font-bold text-blush-dark">A</div>
+                    <div class="text-left">
+                        <div id="abc-spot-emoji" class="text-6xl sm:text-7xl animate-float">🍎</div>
+                        <div id="abc-spot-word" class="text-2xl sm:text-3xl font-bold text-cocoa mt-1">Apple</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alphabet Grid -->
+            <div id="abc-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 sm:gap-4">
+                <!-- Generated by JS -->
+            </div>
+        </section>
+
+        <!-- ============================================
+             3. NUMBER GARDEN
+        ============================================= -->
+        <section id="section-numbers" class="page-section hidden space-y-5">
+            <div class="bg-white/95 rounded-[2rem] border-4 border-mint-dark p-4 sm:p-6 shadow-bubbly-green text-center">
+                <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
+                    <button id="num-mode-explore" onclick="setNumberMode('explore')" class="btn-bounce px-5 py-2.5 rounded-2xl border-2 border-mint-dark bg-mint font-bold text-lg text-cocoa shadow-bubbly-sm">
+                        🌸 Count 1–10
+                    </button>
+                    <button id="num-mode-game" onclick="setNumberMode('game')" class="btn-bounce px-5 py-2.5 rounded-2xl border-2 border-sunbeam-dark bg-white font-bold text-lg text-cocoa shadow-bubbly-sm">
+                        🎮 Count With Me!
+                    </button>
+                </div>
+
+                <!-- Explore Mode UI -->
+                <div id="numbers-explore-view" class="space-y-5">
+                    <!-- Number Buttons 1 to 10 -->
+                    <div id="number-buttons" class="grid grid-cols-5 sm:grid-cols-10 gap-2 sm:gap-3">
+                        <!-- Generated by JS -->
+                    </div>
+
+                    <!-- Counting Garden Display -->
+                    <div class="bg-vanilla border-4 border-mint rounded-[2rem] p-6 min-h-[210px] flex flex-col items-center justify-center">
+                        <div id="number-display-title" class="text-3xl sm:text-4xl font-bold text-mint-dark mb-4">
+                            Tap a number!
+                        </div>
+                        <div id="number-objects-area" class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 text-5xl sm:text-6xl">
+                            <span class="animate-float">🌻</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mini-Game Mode UI -->
+                <div id="numbers-game-view" class="hidden space-y-5">
+                    <div class="bg-vanilla border-4 border-sunbeam-dark rounded-[2rem] p-6">
+                        <div id="game-question" class="text-2xl sm:text-3xl font-bold text-cocoa mb-2">
+                            Can you find...
+                        </div>
+                        <div id="game-objects-box" class="flex flex-wrap justify-center items-center gap-3 text-5xl sm:text-6xl my-5 min-h-[90px]">
+                            <!-- Random objects appear here -->
+                        </div>
+                        <div id="game-choices" class="flex justify-center gap-4 sm:gap-6 mt-4">
+                            <!-- 3 big choice buttons -->
+                        </div>
+                        <div id="game-feedback" class="mt-4 text-2xl font-bold text-mint-dark min-h-[36px]"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             4. COLORS & SHAPES
+        ============================================= -->
+        <section id="section-colors" class="page-section hidden space-y-5">
+            <!-- Toggle Tabs -->
+            <div class="flex justify-center gap-3">
+                <button id="tab-colors-btn" onclick="setCSMode('colors')" class="btn-bounce px-6 py-3 rounded-2xl border-4 border-lavender-dark bg-lavender font-bold text-xl text-cocoa shadow-bubbly-purple">
+                    🌈 Colors
+                </button>
+                <button id="tab-shapes-btn" onclick="setCSMode('shapes')" class="btn-bounce px-6 py-3 rounded-2xl border-4 border-blush-dark bg-white font-bold text-xl text-cocoa shadow-bubbly-sm">
+                    ⭐ Shapes
+                </button>
+            </div>
+
+            <!-- Big Transformation Stage -->
+            <div id="cs-stage" class="bg-white border-4 border-lavender-dark rounded-[2rem] p-6 sm:p-8 shadow-bubbly text-center transition-colors duration-300">
+                <div id="cs-stage-visual" class="text-7xl sm:text-8xl mb-2 animate-float inline-block">
+                    🎀
+                </div>
+                <h3 id="cs-stage-title" class="text-3xl sm:text-5xl font-bold text-cocoa">Tap a color!</h3>
+                <p id="cs-stage-subtitle" class="text-lg sm:text-xl font-medium text-cocoa/80 mt-1">Let's learn together!</p>
+            </div>
+
+            <!-- Colors Grid -->
+            <div id="colors-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                <!-- Generated by JS -->
+            </div>
+
+            <!-- Shapes Grid -->
+            <div id="shapes-grid" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+                <!-- Generated by JS -->
+            </div>
+        </section>
+
+        <!-- ============================================
+             5. COZY DRAWING PAD
+        ============================================= -->
+        <section id="section-draw" class="page-section hidden space-y-4">
+            <div class="bg-white/95 rounded-[2rem] border-4 border-skysoft-dark p-4 sm:p-5 shadow-bubbly-blue">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-skysoft-dark">Cozy Drawing Pad</h2>
+                    <div class="flex gap-2">
+                        <button onclick="earnStarAndCelebrate('Drawing Star! 🎨')" class="btn-bounce bg-sunbeam border-2 border-sunbeam-dark rounded-2xl px-4 py-2 font-bold text-cocoa shadow-bubbly-yellow text-sm sm:text-base">
+                            ⭐ I'm Done!
+                        </button>
+                        <button onclick="clearCanvas()" class="btn-bounce bg-blush border-2 border-blush-dark rounded-2xl px-4 py-2 font-bold text-cocoa shadow-bubbly-pink text-sm sm:text-base">
+                            🗑️ Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Responsive Canvas Wrapper -->
+                <div class="w-full h-[320px] sm:h-[400px] rounded-3xl border-4 border-dashed border-skysoft-dark overflow-hidden bg-white relative shadow-inner">
+                    <canvas id="drawing-canvas" class="w-full h-full block"></canvas>
+                </div>
+
+                <!-- Tool Controls -->
+                <div class="mt-4 space-y-3">
+                    <!-- Color Palette -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3" id="paint-colors">
+                        <!-- Generated by JS -->
+                    </div>
+
+                    <!-- Brush Sizes & Stamps -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-2 border-t-2 border-vanilla">
+                        <!-- Brush Size Buttons -->
+                        <button onclick="setBrushMode('small')" id="brush-small" class="tool-btn btn-bounce px-3 py-2 rounded-2xl border-2 border-cocoa/20 bg-white font-bold flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-cocoa inline-block"></span> Small
+                        </button>
+                        <button onclick="setBrushMode('big')" id="brush-big" class="tool-btn btn-bounce px-3 py-2 rounded-2xl border-2 border-skysoft-dark bg-skysoft font-bold flex items-center gap-1.5">
+                            <span class="w-5 h-5 rounded-full bg-cocoa inline-block"></span> Big
+                        </button>
+
+                        <span class="text-cocoa/30 font-bold hidden sm:inline">|</span>
+
+                        <!-- Cute Stamps -->
+                        <button onclick="setStampMode('⭐')" class="stamp-btn tool-btn btn-bounce px-3 py-2 rounded-2xl border-2 border-cocoa/20 bg-white text-2xl" title="Star Stamp">⭐</button>
+                        <button onclick="setStampMode('💖')" class="stamp-btn tool-btn btn-bounce px-3 py-2 rounded-2xl border-2 border-cocoa/20 bg-white text-2xl" title="Heart Stamp">💖</button>
+                        <button onclick="setStampMode('🌸')" class="stamp-btn tool-btn btn-bounce px-3 py-2 rounded-2xl border-2 border-cocoa/20 bg-white text-2xl" title="Flower Stamp">🌸</button>
+                        <button onclick="setStampMode('🐾')" class="stamp-btn tool-btn btn-bounce px-3 py-2 rounded-2xl border-2 border-cocoa/20 bg-white text-2xl" title="Paw Print Stamp">🐾</button>
+                        <button onclick="setStampMode('🦋')" class="stamp-btn tool-btn btn-bounce px-3 py-2 rounded-2xl border-2 border-cocoa/20 bg-white text-2xl" title="Butterfly Stamp">🦋</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             6. RHYME & STORY CORNER
+        ============================================= -->
+        <section id="section-stories" class="page-section hidden space-y-5">
+            <div class="text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold text-sunbeam-dark">Rhyme & Story Corner</h2>
+                <p class="text-base sm:text-lg text-cocoa/80 font-medium">Pick a story and tap "Read to Me!"</p>
+            </div>
+
+            <!-- Story Selection Pills -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button onclick="selectStory(0)" class="story-tab btn-bounce bg-white border-4 border-sunbeam-dark rounded-3xl p-4 shadow-bubbly-yellow flex items-center gap-3">
+                    <span class="text-4xl">🌟</span>
+                    <div class="text-left">
+                        <div class="font-bold text-lg text-cocoa">Twinkle Star</div>
+                        <div class="text-xs font-semibold text-cocoa/60">Classic Rhyme</div>
+                    </div>
+                </button>
+                <button onclick="selectStory(1)" class="story-tab btn-bounce bg-white border-4 border-lavender-dark rounded-3xl p-4 shadow-bubbly-purple flex items-center gap-3">
+                    <span class="text-4xl">🐑</span>
+                    <div class="text-left">
+                        <div class="font-bold text-lg text-cocoa">Baa Baa Sheep</div>
+                        <div class="text-xs font-semibold text-cocoa/60">Classic Rhyme</div>
+                    </div>
+                </button>
+                <button onclick="selectStory(2)" class="story-tab btn-bounce bg-white border-4 border-blush-dark rounded-3xl p-4 shadow-bubbly-pink flex items-center gap-3">
+                    <span class="text-4xl">🐱</span>
+                    <div class="text-left">
+                        <div class="font-bold text-lg text-cocoa">Snowy the Kitten</div>
+                        <div class="text-xs font-semibold text-cocoa/60">Sweet Story</div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Story Reader Book Card -->
+            <div class="bg-white border-4 border-sunbeam-dark rounded-[2rem] p-6 sm:p-8 shadow-bubbly text-center relative overflow-hidden">
+                <div id="story-visual" class="text-7xl sm:text-8xl mb-4 animate-float inline-block">
+                    🌟
+                </div>
+                <h3 id="story-title" class="text-3xl sm:text-4xl font-bold text-cocoa mb-4">Twinkle, Twinkle, Little Star</h3>
+                <div id="story-text" class="text-xl sm:text-2xl leading-relaxed font-medium text-cocoa/90 max-w-2xl mx-auto whitespace-pre-line bg-vanilla rounded-3xl p-5 border-2 border-sunbeam">
+                </div>
+
+                <!-- Read Controls -->
+                <div class="mt-6 flex flex-wrap justify-center gap-4">
+                    <button id="read-story-btn" onclick="readCurrentStory()" class="btn-bounce bg-mint border-4 border-mint-dark rounded-full px-8 py-3.5 text-xl sm:text-2xl font-bold text-cocoa shadow-bubbly-green flex items-center gap-2">
+                        <span>▶️</span> Read to Me!
+                    </button>
+                    <button onclick="stopReading()" class="btn-bounce bg-blush border-4 border-blush-dark rounded-full px-6 py-3.5 text-xl sm:text-2xl font-bold text-cocoa shadow-bubbly-pink flex items-center gap-2">
+                        <span>⏹️</span> Stop
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Mobile/Tablet Navigation Bar -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t-4 border-blush px-2 py-2 shadow-[0_-4px_15px_rgba(0,0,0,0.06)]">
+        <div class="grid grid-cols-6 gap-1 max-w-md mx-auto">
+            <button onclick="navigateTo('home')" data-nav="home" class="mobile-nav flex flex-col items-center justify-center py-1.5 rounded-2xl">
+                <span class="text-2xl">🏡</span>
+                <span class="text-[11px] font-bold mt-0.5">Home</span>
+            </button>
+            <button onclick="navigateTo('abc')" data-nav="abc" class="mobile-nav flex flex-col items-center justify-center py-1.5 rounded-2xl">
+                <span class="text-2xl">🔤</span>
+                <span class="text-[11px] font-bold mt-0.5">ABCs</span>
+            </button>
+            <button onclick="navigateTo('numbers')" data-nav="numbers" class="mobile-nav flex flex-col items-center justify-center py-1.5 rounded-2xl">
+                <span class="text-2xl">🍓</span>
+                <span class="text-[11px] font-bold mt-0.5">123s</span>
+            </button>
+            <button onclick="navigateTo('colors')" data-nav="colors" class="mobile-nav flex flex-col items-center justify-center py-1.5 rounded-2xl">
+                <span class="text-2xl">🎨</span>
+                <span class="text-[11px] font-bold mt-0.5">Colors</span>
+            </button>
+            <button onclick="navigateTo('draw')" data-nav="draw" class="mobile-nav flex flex-col items-center justify-center py-1.5 rounded-2xl">
+                <span class="text-2xl">🖍️</span>
+                <span class="text-[11px] font-bold mt-0.5">Draw</span>
+            </button>
+            <button onclick="navigateTo('stories')" data-nav="stories" class="mobile-nav flex flex-col items-center justify-center py-1.5 rounded-2xl">
+                <span class="text-2xl">📖</span>
+                <span class="text-[11px] font-bold mt-0.5">Stories</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Star Jar Reward Modal -->
+    <div id="star-jar-modal" class="fixed inset-0 z-50 hidden bg-cocoa/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-sunbeam-dark rounded-[2.5rem] p-6 sm:p-8 max-w-md w-full text-center shadow-2xl animate-pop">
+            <div class="text-5xl mb-2">✨</div>
+            <h2 class="text-3xl font-bold text-sunbeam-dark">My Star Jar!</h2>
+            <p class="text-lg font-medium text-cocoa/80 mt-1">You have <span id="modal-star-count" class="font-bold text-blush-dark">0</span> golden stars!</p>
+            
+            <!-- Grid of Stars Collected -->
+            <div id="modal-stars-grid" class="my-5 bg-vanilla border-4 border-sunbeam rounded-3xl p-4 min-h-[140px] flex flex-wrap justify-center items-center gap-2 text-3xl">
+                <!-- Filled by JS -->
+            </div>
+
+            <div class="flex justify-center gap-3">
+                <button onclick="closeStarJarModal()" class="btn-bounce bg-mint border-4 border-mint-dark rounded-full px-8 py-2.5 text-xl font-bold text-cocoa shadow-bubbly-green">
+                    Yay! Keep Playing
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Friendly Toast Message -->
+    <div id="toast-msg" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-white border-4 border-sunbeam-dark rounded-full px-6 py-2.5 shadow-bubbly-yellow text-xl font-bold text-cocoa flex items-center gap-2 pointer-events-none">
+        <span>⭐</span>
+        <span id="toast-text">Great job!</span>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT APPLICATION LOGIC
+    ============================================= -->
+    <script>
+        // --- Global State ---
+        let soundEnabled = true;
+        let starCount = parseInt(localStorage.getItem('littleStarCount') || '0', 10);
+        let currentSection = 'home';
+
+        // --- Friendly Web Speech API Helper ---
+        function speak(text, rate = 0.92, pitch = 1.15) {
+            if (!soundEnabled || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = rate;
+            utterance.pitch = pitch;
+            utterance.lang = 'en-US';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function stopReading() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (!soundEnabled) {
+                stopReading();
+            } else {
+                speak('Sound is on!');
+            }
+        }
+
+        // --- Star Jar & Confetti Celebrations ---
+        function updateStarDisplay() {
+            localStorage.setItem('littleStarCount', starCount.toString());
+            document.getElementById('header-star-count').textContent = starCount;
+            document.getElementById('home-star-count').textContent = starCount;
+            document.getElementById('modal-star-count').textContent = starCount;
+
+            // Update mini jar stars
+            const miniJar = document.getElementById('jar-mini-stars');
+            miniJar.innerHTML = '';
+            const showCount = Math.min(starCount, 12);
+            for (let i = 0; i < showCount; i++) {
+                const s = document.createElement('span');
+                s.textContent = '⭐';
+                miniJar.appendChild(s);
+            }
+        }
+
+        function earnStarAndCelebrate(message = 'You earned a star!') {
+            starCount++;
+            updateStarDisplay();
+            showToast(message);
+            launchConfetti();
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById('toast-msg');
+            document.getElementById('toast-text').textContent = text;
+            toast.classList.remove('hidden');
+            toast.classList.add('animate-pop');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('animate-pop');
+            }, 2400);
+        }
+
+        function showStarJarModal() {
+            const grid = document.getElementById('modal-stars-grid');
+            grid.innerHTML = '';
+            const displayCount = Math.min(starCount, 20);
+            if (displayCount === 0) {
+                grid.innerHTML = '<span class="text-lg text-cocoa/60 font-medium">Play games to fill your jar with stars!</span>';
+            } else {
+                for (let i = 0; i < displayCount; i++) {
+                    const s = document.createElement('span');
+                    s.textContent = '⭐';
+                    s.className = 'animate-twinkle inline-block';
+                    s.style.animationDelay = `${(i % 5) * 0.15}s`;
+                    grid.appendChild(s);
+                }
+            }
+            document.getElementById('star-jar-modal').classList.remove('hidden');
+            speak(`You have ${starCount} golden stars!`);
+        }
+
+        function closeStarJarModal() {
+            document.getElementById('star-jar-modal').classList.add('hidden');
+        }
+
+        // Lightweight Confetti Animation
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiFrame = null;
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        function launchConfetti() {
+            const colors = ['#FF8FAB', '#FFD54F', '#81C784', '#64B5F6', '#B39DDB', '#FFF0B8'];
+            for (let i = 0; i < 45; i++) {
+                confettiPieces.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: -20 - Math.random() * 40,
+                    size: Math.random() * 10 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 4 + 3,
+                    speedX: (Math.random() - 0.5) * 4,
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10
+                });
+            }
+            if (!confettiFrame) {
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiPieces.forEach((p, idx) => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += p.rotSpeed;
+                confettiCtx.save();
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate((p.rotation * Math.PI) / 180);
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                confettiCtx.restore();
+                if (p.y > confettiCanvas.height + 20) {
+                    confettiPieces.splice(idx, 1);
+                }
+            });
+            if (confettiPieces.length > 0) {
+                confettiFrame = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiFrame = null;
+                confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        // --- Navigation ---
+        function navigateTo(sectionId) {
+            stopReading();
+            currentSection = sectionId;
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            const target = document.getElementById(`section-${sectionId}`);
+            target.classList.remove('hidden');
+            target.classList.remove('animate-pop');
+            void target.offsetWidth; // Trigger reflow for animation
+            target.classList.add('animate-pop');
+
+            // Update active styling on nav buttons
+            document.querySelectorAll('.nav-pill').forEach(btn => {
+                if (btn.dataset.nav === sectionId) {
+                    btn.classList.add('bg-sunbeam', 'scale-105');
+                    btn.classList.remove('bg-white');
+                } else {
+                    btn.classList.remove('bg-sunbeam', 'scale-105');
+                    btn.classList.add('bg-white');
+                }
+            });
+            document.querySelectorAll('.mobile-nav').forEach(btn => {
+                if (btn.dataset.nav === sectionId) {
+                    btn.classList.add('bg-blush/60', 'scale-105');
+                } else {
+                    btn.classList.remove('bg-blush/60', 'scale-105');
+                }
+            });
+
+            if (sectionId === 'draw') {
+                setTimeout(resizeDrawingCanvas, 50);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================
+        // 2. ABC ADVENTURE DATA & LOGIC
+        // ============================================
+        const alphabetData = [
+            { l: 'A', w: 'Apple', e: '🍎', bg: 'bg-blush' },
+            { l: 'B', w: 'Butterfly', e: '🦋', bg: 'bg-skysoft' },
+            { l: 'C', w: 'Cat', e: '🐱', bg: 'bg-sunbeam' },
+            { l: 'D', w: 'Dog', e: '🐶', bg: 'bg-mint' },
+            { l: 'E', w: 'Elephant', e: '🐘', bg: 'bg-lavender' },
+            { l: 'F', w: 'Flower', e: '🌸', bg: 'bg-blush' },
+            { l: 'G', w: 'Giraffe', e: '🦒', bg: 'bg-sunbeam' },
+            { l: 'H', w: 'Heart', e: '💖', bg: 'bg-blush' },
+            { l: 'I', w: 'Ice Cream', e: '🍦', bg: 'bg-skysoft' },
+            { l: 'J', w: 'Juice', e: '🧃', bg: 'bg-sunbeam' },
+            { l: 'K', w: 'Kitten', e: '🐈', bg: 'bg-lavender' },
+            { l: 'L', w: 'Lion', e: '🦁', bg: 'bg-sunbeam' },
+            { l: 'M', w: 'Moon', e: '🌙', bg: 'bg-lavender' },
+            { l: 'N', w: 'Nest', e: '🪺', bg: 'bg-mint' },
+            { l: 'O', w: 'Orange', e: '🍊', bg: 'bg-sunbeam' },
+            { l: 'P', w: 'Panda', e: '🐼', bg: 'bg-mint' },
+            { l: 'Q', w: 'Queen', e: '👑', bg: 'bg-sunbeam' },
+            { l: 'R', w: 'Rainbow', e: '🌈', bg: 'bg-skysoft' },
+            { l: 'S', w: 'Star', e: '⭐', bg: 'bg-sunbeam' },
+            { l: 'T', w: 'Teddy', e: '🧸', bg: 'bg-blush' },
+            { l: 'U', w: 'Umbrella', e: '☂️', bg: 'bg-lavender' },
+            { l: 'V', w: 'Violin', e: '🎻', bg: 'bg-sunbeam' },
+            { l: 'W', w: 'Whale', e: '🐳', bg: 'bg-skysoft' },
+            { l: 'X', w: 'Xylophone', e: '🎵', bg: 'bg-mint' },
+            { l: 'Y', w: 'Yarn', e: '🧶', bg: 'bg-blush' },
+            { l: 'Z', w: 'Zebra', e: '🦓', bg: 'bg-skysoft' },
+        ];
+        let currentABC = alphabetData[0];
+        let abcTaps = 0;
+
+        function initABC() {
+            const grid = document.getElementById('abc-grid');
+            alphabetData.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `btn-bounce ${item.bg} border-4 border-white rounded-3xl p-3 sm:p-4 shadow-bubbly flex flex-col items-center justify-center`;
+                btn.innerHTML = `
+                    <span class="text-3xl sm:text-4xl font-bold text-cocoa">${item.l}</span>
+                    <span class="text-3xl sm:text-4xl mt-1">${item.e}</span>
+                `;
+                btn.onclick = () => {
+                    currentABC = item;
+                    document.getElementById('abc-spot-letter').textContent = item.l;
+                    document.getElementById('abc-spot-emoji').textContent = item.e;
+                    document.getElementById('abc-spot-word').textContent = item.w;
+                    btn.classList.add('animate-wiggle');
+                    setTimeout(() => btn.classList.remove('animate-wiggle'), 450);
+                    speakCurrentABC();
+                    abcTaps++;
+                    if (abcTaps % 5 === 0) {
+                        earnStarAndCelebrate('ABC Explorer Star! 🔤');
+                    }
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function speakCurrentABC() {
+            speak(`${currentABC.l} is for ${currentABC.w}!`);
+        }
+
+        // ============================================
+        // 3. NUMBER GARDEN DATA & LOGIC
+        // ============================================
+        const countingThemes = ['🍓', '🐱', '🦋', '🌸', '⭐'];
+        let gameCorrectAnswer = 0;
+
+        function initNumbers() {
+            const container = document.getElementById('number-buttons');
+            for (let i = 1; i <= 10; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'btn-bounce bg-mint border-2 border-mint-dark rounded-2xl py-2.5 sm:py-3 text-2xl sm:text-3xl font-bold text-cocoa shadow-bubbly-green';
+                btn.textContent = i;
+                btn.onclick = () => showNumber(i);
+                container.appendChild(btn);
+            }
+        }
+
+        function showNumber(num) {
+            const emoji = countingThemes[(num - 1) % countingThemes.length];
+            const title = document.getElementById('number-display-title');
+            const area = document.getElementById('number-objects-area');
+            title.textContent = `${num}`;
+            area.innerHTML = '';
+            for (let i = 0; i < num; i++) {
+                const span = document.createElement('span');
+                span.textContent = emoji;
+                span.className = 'animate-pop inline-block';
+                span.style.animationDelay = `${i * 0.08}s`;
+                area.appendChild(span);
+            }
+            speak(`${num}!`);
+        }
+
+        function setNumberMode(mode) {
+            const exploreView = document.getElementById('numbers-explore-view');
+            const gameView = document.getElementById('numbers-game-view');
+            const exploreBtn = document.getElementById('num-mode-explore');
+            const gameBtn = document.getElementById('num-mode-game');
+
+            if (mode === 'explore') {
+                exploreView.classList.remove('hidden');
+                gameView.classList.add('hidden');
+                exploreBtn.classList.add('bg-mint');
+                exploreBtn.classList.remove('bg-white');
+                gameBtn.classList.remove('bg-sunbeam');
+                gameBtn.classList.add('bg-white');
+            } else {
+                exploreView.classList.add('hidden');
+                gameView.classList.remove('hidden');
+                gameBtn.classList.add('bg-sunbeam');
+                gameBtn.classList.remove('bg-white');
+                exploreBtn.classList.remove('bg-mint');
+                exploreBtn.classList.add('bg-white');
+                startCountingGameRound();
+            }
+        }
+
+        function startCountingGameRound() {
+            const items = [
+                { emoji: '🐱', name: 'kittens' },
+                { emoji: '🍓', name: 'strawberries' },
+                { emoji: '🦋', name: 'butterflies' },
+                { emoji: '🌸', name: 'flowers' },
+                { emoji: '⭐', name: 'stars' }
+            ];
+            const pick = items[Math.floor(Math.random() * items.length)];
+            gameCorrectAnswer = Math.floor(Math.random() * 6) + 1; // 1 to 6 for age 4
+
+            const questionEl = document.getElementById('game-question');
+            questionEl.textContent = `How many ${pick.name} do you see?`;
+            speak(`How many ${pick.name} do you see?`);
+
+            const box = document.getElementById('game-objects-box');
+            box.innerHTML = '';
+            for (let i = 0; i < gameCorrectAnswer; i++) {
+                const s = document.createElement('span');
+                s.textContent = pick.emoji;
+                s.className = 'animate-pop inline-block';
+                s.style.animationDelay = `${i * 0.1}s`;
+                box.appendChild(s);
+            }
+
+            // Generate 3 distinct choices
+            const choicesSet = new Set([gameCorrectAnswer]);
+            while (choicesSet.size < 3) {
+                choicesSet.add(Math.floor(Math.random() * 7) + 1);
+            }
+            const choices = Array.from(choicesSet).sort((a, b) => a - b);
+
+            const choicesEl = document.getElementById('game-choices');
+            choicesEl.innerHTML = '';
+            document.getElementById('game-feedback').textContent = '';
+
+            choices.forEach(num => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-bounce bg-white border-4 border-skysoft-dark rounded-3xl w-20 h-20 sm:w-24 sm:h-24 text-4xl sm:text-5xl font-bold text-cocoa shadow-bubbly-blue';
+                btn.textContent = num;
+                btn.onclick = () => checkCountingAnswer(num, btn);
+                choicesEl.appendChild(btn);
+            });
+        }
+
+        function checkCountingAnswer(num, btn) {
+            const feedback = document.getElementById('game-feedback');
+            if (num === gameCorrectAnswer) {
+                feedback.textContent = `Yay! It is ${num}! 🎉`;
+                feedback.className = 'mt-4 text-2xl font-bold text-mint-dark';
+                speak(`Yay! You found ${num}!`);
+                earnStarAndCelebrate(`Awesome counting! ⭐`);
+                setTimeout(startCountingGameRound, 1800);
+            } else {
+                feedback.textContent = 'Almost! Try counting again! 😊';
+                feedback.className = 'mt-4 text-2xl font-bold text-blush-dark';
+                btn.classList.add('animate-wiggle');
+                setTimeout(() => btn.classList.remove('animate-wiggle'), 450);
+                speak('Almost! Try again!');
+            }
+        }
+
+        // ============================================
+        // 4. COLORS & SHAPES DATA & LOGIC
+        // ============================================
+        const colorsList = [
+            { name: 'Pink', hex: '#FF8FAB', bg: 'bg-blush', emoji: '🎀', obj: 'Pink Ribbon' },
+            { name: 'Blue', hex: '#6BB5F0', bg: 'bg-skysoft', emoji: '🐳', obj: 'Blue Whale' },
+            { name: 'Green', hex: '#72C68B', bg: 'bg-mint', emoji: '🐸', obj: 'Green Frog' },
+            { name: 'Yellow', hex: '#F7C948', bg: 'bg-sunbeam', emoji: '🦆', obj: 'Yellow Duck' },
+            { name: 'Purple', hex: '#A987F5', bg: 'bg-lavender', emoji: '🍇', obj: 'Purple Grapes' },
+            { name: 'Red', hex: '#FF6B6B', bg: 'bg-red-200', emoji: '🍓', obj: 'Red Strawberry' },
+            { name: 'Orange', hex: '#FFA94D', bg: 'bg-orange-200', emoji: '🍊', obj: 'Orange Fruit' },
+        ];
+
+        const shapesList = [
+            { name: 'Circle', emoji: '⚽', obj: 'Round like a Ball!', svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto"><circle cx="50" cy="50" r="42" fill="#FF8FAB" stroke="#5C4B51" stroke-width="5"/></svg>` },
+            { name: 'Square', emoji: '🎁', obj: 'Four equal sides!', svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto"><rect x="12" y="12" width="76" height="76" rx="10" fill="#6BB5F0" stroke="#5C4B51" stroke-width="5"/></svg>` },
+            { name: 'Triangle', emoji: '🍕', obj: 'Three pointy sides!', svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto"><polygon points="50,12 90,86 10,86" fill="#72C68B" stroke="#5C4B51" stroke-width="5" stroke-linejoin="round"/></svg>` },
+            { name: 'Star', emoji: '🌟', obj: 'Twinkles in the sky!', svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto"><polygon points="50,8 63,36 94,40 71,61 77,92 50,76 23,92 29,61 6,40 37,36" fill="#F7C948" stroke="#5C4B51" stroke-width="5" stroke-linejoin="round"/></svg>` },
+            { name: 'Heart', emoji: '💖', obj: 'Full of love!', svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto"><path d="M50 86 C20 64 8 44 18 26 C26 12 42 14 50 28 C58 14 74 12 82 26 C92 44 80 64 50 86 Z" fill="#A987F5" stroke="#5C4B51" stroke-width="5"/></svg>` },
+        ];
+
+        function initColorsShapes() {
+            const cGrid = document.getElementById('colors-grid');
+            colorsList.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = `btn-bounce ${c.bg} border-4 border-white rounded-3xl p-5 shadow-bubbly flex flex-col items-center`;
+                btn.innerHTML = `<span class="text-5xl mb-1">${c.emoji}</span><span class="text-2xl font-bold text-cocoa">${c.name}</span>`;
+                btn.onclick = () => {
+                    const stage = document.getElementById('cs-stage');
+                    stage.style.backgroundColor = c.hex + '40';
+                    document.getElementById('cs-stage-visual').innerHTML = c.emoji;
+                    document.getElementById('cs-stage-title').textContent = c.name;
+                    document.getElementById('cs-stage-subtitle').textContent = c.obj;
+                    speak(`${c.name}! Like a ${c.obj}`);
+                };
+                cGrid.appendChild(btn);
+            });
+
+            const sGrid = document.getElementById('shapes-grid');
+            shapesList.forEach(s => {
+                const btn = document.createElement('button');
+                btn.className = `btn-bounce bg-white border-4 border-blush rounded-3xl p-4 shadow-bubbly flex flex-col items-center`;
+                btn.innerHTML = `${s.svg}<span class="text-2xl font-bold text-cocoa mt-2">${s.name}</span>`;
+                btn.onclick = () => {
+                    const stage = document.getElementById('cs-stage');
+                    stage.style.backgroundColor = '#FFFFFF';
+                    document.getElementById('cs-stage-visual').innerHTML = s.svg;
+                    document.getElementById('cs-stage-title').textContent = s.name;
+                    document.getElementById('cs-stage-subtitle').textContent = s.obj;
+                    speak(`${s.name}! ${s.obj}`);
+                };
+                sGrid.appendChild(btn);
+            });
+        }
+
+        function setCSMode(mode) {
+            const cGrid = document.getElementById('colors-grid');
+            const sGrid = document.getElementById('shapes-grid');
+            const cBtn = document.getElementById('tab-colors-btn');
+            const sBtn = document.getElementById('tab-shapes-btn');
+
+            if (mode === 'colors') {
+                cGrid.classList.remove('hidden');
+                sGrid.classList.add('hidden');
+                cBtn.classList.add('bg-lavender');
+                cBtn.classList.remove('bg-white');
+                sBtn.classList.add('bg-white');
+                sBtn.classList.remove('bg-blush');
+            } else {
+                cGrid.classList.add('hidden');
+                sGrid.classList.remove('hidden');
+                sBtn.classList.add('bg-blush');
+                sBtn.classList.remove('bg-white');
+                cBtn.classList.add('bg-white');
+                cBtn.classList.remove('bg-lavender');
+            }
+        }
+
+        // ============================================
+        // 5. COZY DRAWING PAD
+        // ============================================
+        const drawCanvas = document.getElementById('drawing-canvas');
+        const drawCtx = drawCanvas.getContext('2d');
+        let isDrawing = false;
+        let currentColor = '#FF8FAB';
+        let brushSize = 14;
+        let activeStamp = null;
+
+        const paintPalette = ['#FF8FAB', '#6BB5F0', '#72C68B', '#F7C948', '#A987F5', '#FF6B6B', '#FFA94D', '#5C4B51'];
+
+        function initDrawingPad() {
+            const container = document.getElementById('paint-colors');
+            paintPalette.forEach((color, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `btn-bounce w-11 h-11 sm:w-12 sm:h-12 rounded-full border-4 ${idx === 0 ? 'border-cocoa scale-110' : 'border-white'} shadow-bubbly-sm color-swatch`;
+                btn.style.backgroundColor = color;
+                btn.onclick = () => {
+                    currentColor = color;
+                    activeStamp = null;
+                    document.querySelectorAll('.color-swatch').forEach(b => {
+                        b.classList.remove('border-cocoa', 'scale-110');
+                        b.classList.add('border-white');
+                    });
+                    btn.classList.add('border-cocoa', 'scale-110');
+                    btn.classList.remove('border-white');
+                    document.querySelectorAll('.stamp-btn').forEach(b => b.classList.remove('bg-sunbeam', 'border-sunbeam-dark'));
+                };
+                container.appendChild(btn);
+            });
+
+            drawCanvas.addEventListener('pointerdown', startDraw);
+            drawCanvas.addEventListener('pointermove', drawMove);
+            drawCanvas.addEventListener('pointerup', endDraw);
+            drawCanvas.addEventListener('pointercancel', endDraw);
+            window.addEventListener('resize', resizeDrawingCanvas);
+        }
+
+        function resizeDrawingCanvas() {
+            const rect = drawCanvas.parentElement.getBoundingClientRect();
+            if (rect.width === 0) return;
+            drawCanvas.width = rect.width;
+            drawCanvas.height = rect.height;
+        }
+
+        function getCanvasCoords(e) {
+            const rect = drawCanvas.getBoundingClientRect();
+            return {
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top
+            };
+        }
+
+        function startDraw(e) {
+            const pos = getCanvasCoords(e);
+            if (activeStamp) {
+                drawCtx.font = '44px Fredoka, sans-serif';
+                drawCtx.textAlign = 'center';
+                drawCtx.textBaseline = 'middle';
+                drawCtx.fillText(activeStamp, pos.x, pos.y);
+                return;
+            }
+            isDrawing = true;
+            drawCtx.beginPath();
+            drawCtx.moveTo(pos.x, pos.y);
+            drawCtx.lineCap = 'round';
+            drawCtx.lineJoin = 'round';
+            drawCtx.strokeStyle = currentColor;
+            drawCtx.lineWidth = brushSize;
+            drawCtx.lineTo(pos.x + 0.1, pos.y + 0.1);
+            drawCtx.stroke();
+        }
+
+        function drawMove(e) {
+            if (!isDrawing || activeStamp) return;
+            const pos = getCanvasCoords(e);
+            drawCtx.lineTo(pos.x, pos.y);
+            drawCtx.stroke();
+        }
+
+        function endDraw() {
+            isDrawing = false;
+            drawCtx.beginPath();
+        }
+
+        function setBrushMode(size) {
+            activeStamp = null;
+            brushSize = size === 'small' ? 7 : 18;
+            document.getElementById('brush-small').classList.toggle('bg-skysoft', size === 'small');
+            document.getElementById('brush-big').classList.toggle('bg-skysoft', size === 'big');
+            document.querySelectorAll('.stamp-btn').forEach(b => b.classList.remove('bg-sunbeam', 'border-sunbeam-dark'));
+        }
+
+        function setStampMode(emoji) {
+            activeStamp = emoji;
+            document.querySelectorAll('.stamp-btn').forEach(b => {
+                if (b.textContent === emoji) {
+                    b.classList.add('bg-sunbeam', 'border-sunbeam-dark');
+                } else {
+                    b.classList.remove('bg-sunbeam', 'border-sunbeam-dark');
+                }
+            });
+            speak('Tap the board to stamp!');
+        }
+
+        function clearCanvas() {
+            drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+            speak('All clean!');
+        }
+
+        // ============================================
+        // 6. RHYME & STORY CORNER
+        // ============================================
+        const storiesData = [
+            {
+                title: 'Twinkle, Twinkle, Little Star',
+                emoji: '🌟',
+                text: `Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky.\nTwinkle, twinkle, little star,\nHow I wonder what you are!`
+            },
+            {
+                title: 'Baa, Baa, Black Sheep',
+                emoji: '🐑',
+                text: `Baa, baa, black sheep,\nHave you any wool?\nYes sir, yes sir, three bags full!\nOne for the master, one for the dame,\nAnd one for the little boy\nWho lives down the lane.`
+            },
+            {
+                title: 'Snowy the Little Kitten',
+                emoji: '🐱',
+                text: `Once upon a time, a tiny white kitten named Snowy woke up on a soft pink pillow.\nShe stretched her paws and said, "Meow!"\nSnowy chased a floating butterfly in the sunny garden, drank some warm milk, and curled up for a cozy nap under the twinkling stars.`
+            }
+        ];
+        let currentStoryIdx = 0;
+
+        function selectStory(idx) {
+            stopReading();
+            currentStoryIdx = idx;
+            const s = storiesData[idx];
+            document.getElementById('story-visual').textContent = s.emoji;
+            document.getElementById('story-title').textContent = s.title;
+            document.getElementById('story-text').textContent = s.text;
+        }
+
+        function readCurrentStory() {
+            const s = storiesData[currentStoryIdx];
+            speak(`${s.title}. ${s.text.replace(/\n/g, ' ')}`, 0.88, 1.12);
+            earnStarAndCelebrate('Story Time Star! 📖');
+        }
+
+        // --- App Initialization ---
+        window.onload = () => {
+            updateStarDisplay();
+            initABC();
+            initNumbers();
+            initColorsShapes();
+            initDrawingPad();
+            selectStory(0);
+            navigateTo('home');
+        };
+    </script>
+</body>
+</html>
