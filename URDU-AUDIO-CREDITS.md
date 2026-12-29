@@ -1,0 +1,3 @@
+# Urdu speech audio
+
+121 original MP3 clips from [Urdu Reading Course](https://github.com/oyekamal/urdu-reading-course) by Muhammad Kamal, published under [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/). Files are stored as base64 MP3 inside urdu-audio-1.js through urdu-audio-4.js, without changing the encoded audio. Used for non-commercial preschool learning. The upstream project describes its clips as AI-generated neural Urdu speech, not native human recordings. The clips are not claimed to be original recordings by Mahbir's project. Other words and stories use browser/device speech. The source data mapping is integrated in index.html.

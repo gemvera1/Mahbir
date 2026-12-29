@@ -47,6 +47,10 @@
     </script>
 
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <script defer src="urdu-audio-1.js"></script>
+    <script defer src="urdu-audio-2.js"></script>
+    <script defer src="urdu-audio-3.js"></script>
+    <script defer src="urdu-audio-4.js"></script>
     <style>
         body {
             font-family: 'Fredoka', sans-serif;
@@ -202,6 +206,62 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 [hidden]{display:none!important}
+
+
+/* Compact activity layout: keep the prompt and answer cards close together. */
+.garden-desktop-nav{max-width:1200px;gap:6px;flex-wrap:nowrap;overflow-x:auto;justify-content:center;padding:8px 12px}
+.garden-desktop-nav .nav-pill{white-space:nowrap;padding:8px 11px;font-size:.9rem;gap:5px;flex-shrink:0}
+.garden-desktop-nav .nav-pill span{font-size:1.12rem}
+.garden-panel{padding:clamp(12px,2vw,20px)}
+.garden-panel>div.text-5xl:first-child{font-size:1.8rem;line-height:1;margin:0 0 5px}
+.garden-panel h2{font-size:clamp(1.55rem,4vw,2.1rem)}
+.garden-panel p{margin:2px 0}
+.garden-tabs{gap:7px;margin:10px 0}
+.garden-pill{min-height:46px;padding:8px 12px}
+.garden-actions{margin-top:10px;gap:8px}
+.garden-action{min-height:49px;padding:8px 14px}
+.garden-quiz{margin-top:8px;padding:14px}
+.garden-answer-grid{margin:12px auto;gap:10px}
+.game-visual:empty{display:none}
+.game-visual{margin:6px auto}
+.ur-spotlight{margin-top:8px;padding:8px}
+#ur-big{font-size:clamp(3.5rem,11vw,6rem);line-height:1.2}
+#ur-word{font-size:clamp(1.7rem,5vw,2.75rem);line-height:1.45}
+#ur-explore .garden-actions{margin-top:8px}
+#ur-card-audio-status{margin-top:5px}
+#ur-categories .garden-pill{font-size:.93rem;padding:7px 10px}
+#play-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#play-modes .garden-pill{font-size:.9rem;padding:6px;min-height:44px}
+#section-home>div:first-child{padding:16px 20px}
+#section-home>div:first-child>div:first-child{font-size:2.3rem;line-height:1.1}
+#section-home h1{font-size:clamp(1.85rem,4vw,2.6rem)}
+#section-home>div:first-child>div:last-child{margin-top:10px;padding:6px 14px}
+#section-home>div:nth-child(2)>button{padding:14px}
+#section-home>div:nth-child(2)>button>div:first-child{width:74px;height:74px;font-size:2.7rem;margin-bottom:6px}
+#section-home>div:nth-child(2)>button h2{font-size:clamp(1.35rem,3.5vw,1.75rem)}
+#section-home>div:nth-child(2)>button p{font-size:.95rem}
+.trace-stage{max-width:460px;aspect-ratio:5/3;margin:9px auto}
+#trace-ghost{font-size:clamp(6rem,29vw,11rem)}
+#trace-ghost.ur-script{font-size:clamp(6rem,26vw,10rem)}
+@media(max-width:850px){.garden-desktop-nav{justify-content:flex-start}}
+@media(max-width:767px){
+ .garden-panel>div.text-5xl:first-child{display:none}
+ .garden-panel h2{font-size:1.45rem}
+ .garden-tabs{gap:5px;margin:8px 0}
+ #play-modes{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #play-modes .garden-pill{font-size:.8rem;min-height:39px;padding:4px}
+ #ur-categories{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px}
+ #ur-categories .garden-pill{flex-shrink:0;white-space:nowrap}
+ .garden-quiz{padding:10px}
+ .garden-answer-grid{gap:6px}
+ .garden-answer{min-height:86px}
+ #section-home>div:nth-child(2){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #section-home>div:nth-child(2)>button{padding:10px}
+ #section-home>div:nth-child(2)>button h2{font-size:1.1rem}
+ #section-home>div:nth-child(2)>button p{font-size:.8rem}
+ #section-home>div:nth-child(2)>button>div:first-child{width:60px;height:60px;font-size:2.15rem}
+}
+@media(max-width:420px){#section-urdu .garden-tabs .garden-pill{font-size:.78rem;padding:6px} .garden-action{font-size:.92rem}}
 
     </style>
 </head>
@@ -566,7 +626,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
           <div id="ur-word" class="ur-script" lang="ur" dir="rtl">الف</div>
           <div id="ur-roman">Alif</div>
           <div id="ur-example" lang="ur" class="mt-1"></div>
-          <div id="ur-example-roman" class="text-sm font-semibold"></div>
+          <div id="ur-example-roman" class="text-sm font-semibold"></div><button id="ur-word-audio" class="garden-pill mt-1" onclick="hearUrExample()">🔊 Word</button>
         </div>
       </div>
       <div class="garden-actions">
@@ -575,7 +635,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
         <button class="garden-action alt" onclick="urStep(1)" aria-label="Next card">→</button>
         <button class="garden-action" onclick="beginUrQuiz()">🎮 Find it!</button>
       </div>
-      <div id="ur-grid" class="garden-grid"></div>
+      <div id="ur-card-audio-status" class="voice-status" aria-live="polite"></div><div id="ur-grid" class="garden-grid"></div>
     </div>
     <div id="ur-quiz" class="garden-quiz" hidden>
       <h3 id="ur-question">Listen and find</h3>
@@ -631,8 +691,8 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
 <section id="section-parent" class="page-section hidden space-y-4">
   <div class="garden-panel">
     <h2>Grown-up Corner</h2><p>See Mahbir's practice on this device.</p><div id="garden-progress" class="mt-4 text-left"></div>
-    <p class="voice-status">Stars and activity history are stored in this browser, not synced across devices. Urdu audio uses an available device voice; Hindi or Roman Urdu fallback is approximate. Handwriting practice is not a handwriting accuracy score.</p>
-    <button class="garden-action mt-4" onclick="navigateTo('home')">🏡 Back to Garden</button>
+    <p class="voice-status">Stars and activity history are stored in this browser, not synced across devices. Urdu letter names and many matching words use recorded neural Urdu clips; remaining sounds and stories use available device speech (Hindi or Roman Urdu fallback is approximate). Handwriting practice is not a handwriting accuracy score.</p>
+    <p class="voice-status"><strong>Urdu audio credits:</strong> Muhammad Kamal, <a class="underline" href="https://github.com/oyekamal/urdu-reading-course" target="_blank" rel="noopener noreferrer">Urdu Reading Course</a>, original MP3s (unmodified). <a class="underline" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>; non-commercial educational use only. The clip source describes the audio as generated neural Urdu speech, not human recordings.</p><button class="garden-action mt-4" onclick="navigateTo('home')">🏡 Back to Garden</button>
   </div>
 </section>
 
@@ -681,7 +741,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
         // --- Friendly Web Speech API Helper ---
         function speak(text, rate = 0.92, pitch = 1.15) {
             if (!soundEnabled || !('speechSynthesis' in window)) return;
-            window.speechSynthesis.cancel();
+            stopReading();
             const utterance = new SpeechSynthesisUtterance(text);
             utterance.rate = rate;
             utterance.pitch = pitch;
@@ -690,6 +750,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #8559ca;outli
         }
 
         function stopReading() {
+            stopGardenAudio();
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
             }
@@ -1366,13 +1427,26 @@ const urNumberData = numbersUr.map((n,i)=>[toUrduNumber(i),String(i),n[0],n[1],n
 const urLetterData = lettersUr.map(x=>[x[0],x[2],x[1],x[2],x[7],x[3],x[4],x[5],x[6]]);
 const vocabAll = Object.values(vocabUr).flat();
 const urStatus=()=> {
- if(!('speechSynthesis' in window))return 'Speech is unavailable on this browser. Roman Urdu is shown on every card.';
+ const available=Object.keys(window.mahbirUrduClips||{}).length;
+ if(!('speechSynthesis' in window))return available?'Recorded Urdu clips are available. Roman Urdu is shown for other cards.':'Speech is unavailable on this browser. Roman Urdu is shown on every card.';
  const voices=speechSynthesis.getVoices();
- if(voices.some(v=>/^ur([-_]|$)/i.test(v.lang))) return 'Urdu voice ready • اردو آواز';
- if(voices.some(v=>/^hi([-_]|$)/i.test(v.lang))) return 'Urdu voice not installed: using approximate Hindi pronunciation.';
- return 'No Urdu voice installed: Roman Urdu pronunciation is spoken approximately. Add an Urdu voice in device settings if available.';
+ if(voices.some(v=>/^ur([-_]|$)/i.test(v.lang))) return 'Recorded Urdu audio + native device voice available • اردو آواز';
+ if(voices.some(v=>/^hi([-_]|$)/i.test(v.lang))) return 'Recorded Urdu audio; unrecorded items use approximate Hindi pronunciation.';
+ return available?'Recorded Urdu audio for all letters and many words. Unrecorded items use approximate Roman Urdu speech.':'No Urdu voice installed: Roman Urdu pronunciation is spoken approximately.';
 };
+const urAudioMap={"صفر":"numerals/0.mp3","ایک":"numerals/1.mp3","دو":"numerals/2.mp3","تین":"numerals/3.mp3","چار":"numerals/4.mp3","پانچ":"numerals/5.mp3","سات":"numerals/7.mp3","آٹھ":"numerals/8.mp3","نو":"numerals/9.mp3","لال":"words/lam.mp3","یار":"words/choti_ye.mp3","پانی":"words/pe.mp3","ثمر":"words/se.mp3","گھر":"words/do_chashmi_he.mp3","ژالہ":"words/zhe.mp3","قلم":"words/qaf.mp3","طوطا":"words/toe.mp3","نانا":"units/u01_17.mp3","ناک":"units/u01_24.mp3","کالا":"units/u01_26.mp3","کان":"units/u01_29.mp3","کتاب":"units/u02_12.mp3","بے":"names/be.mp3","بلی":"units/u02_22.mp3","کتا":"units/u02_37.mp3","نانی":"units/u02_52.mp3","نیلا":"units/u02_59.mp3","کیلا":"units/u02_62.mp3","پیلا":"units/u03_19.mp3","مالٹا":"units/u03_32.mp3","پتہ":"units/u04_31.mp3","ابو":"units/u04_40.mp3","بہن":"units/u04_57.mp3","روٹی":"units/u04_91.mp3","بادل":"units/u04_92.mp3","بارہ":"units/u04_93.mp3","دانت":"units/u04_105.mp3","دال":"names/dal.mp3","انار":"units/u04_125.mp3","بکری":"units/u04_126.mp3","ٹماٹر":"units/u04_130.mp3","بارش":"units/u05_28.mp3","دوست":"units/u05_31.mp3","دس":"units/u05_52.mp3","شکریہ":"units/u05_61.mp3","سورج":"units/u05_90.mp3","شیر":"units/u05_93.mp3","چاند":"units/u05_96.mp3","گیند":"units/u05_99.mp3","ستارہ":"units/u05_113.mp3","گاجر":"units/u05_123.mp3","ہاتھ":"units/u06_28.mp3","ماں":"units/u06_38.mp3","منہ":"units/u06_56.mp3","چھ":"numerals/6.mp3","دودھ":"units/u06_67.mp3","پھول":"units/u06_68.mp3","مچھلی":"units/u06_78.mp3","ہاتھی":"units/u06_90.mp3","کھلونا":"units/u06_113.mp3","گاڑی":"units/u07_03.mp3","جہاز":"units/u07_32.mp3","چڑیا":"units/u07_60.mp3","پہاڑ":"units/u07_64.mp3","ڈبہ":"units/u07_81.mp3","انڈا":"units/u07_115.mp3","وقت":"units/u08_01.mp3","بستر":"units/u08_50.mp3","سفید":"units/u08_58.mp3","عینک":"units/u08_75.mp3","سیب":"units/u08_82.mp3","خرگوش":"units/u08_98.mp3","حلوہ":"units/u08_107.mp3","بطخ":"units/u09_67.mp3","صابن":"units/u09_76.mp3","بھائی":"units/u10_12.mp3","بچہ":"units/u10_36.mp3","امی":"units/u10_37.mp3","آنکھ":"units/u10_64.mp3","گائے":"units/u10_71.mp3","آئینہ":"units/u10_76.mp3","آم":"units/u10_83.mp3","پنسل":"units/u11_46.mp3","انگور":"units/u11_62.mp3","الف":"names/alif.mp3","کاف":"names/kaf.mp3","لام":"names/lam.mp3","میم":"names/mim.mp3","نون":"names/nun.mp3","تے":"names/te.mp3","چھوٹی یے":"names/choti_ye.mp3","بڑی یے":"names/bari_ye.mp3","پے":"names/pe.mp3","ٹے":"names/tte.mp3","ثے":"names/se.mp3","واؤ":"names/wao.mp3","رے":"names/re.mp3","ہے / گول ہے":"names/he.mp3","سین":"names/sin.mp3","شین":"names/shin.mp3","جیم":"names/jim.mp3","چے":"names/che.mp3","گاف":"names/gaf.mp3","نون غنہ":"names/nun_ghunna.mp3","دو چشمی ہے":"names/do_chashmi_he.mp3","ڈال":"names/ddal.mp3","ڑے":"names/rre.mp3","زے":"names/ze.mp3","ژے":"names/zhe.mp3","فے":"names/fe.mp3","قاف":"names/qaf.mp3","خے":"names/khe.mp3","غین":"names/ghain.mp3","عین":"names/ain.mp3","بڑی حے":"names/bari_he.mp3","صاد":"names/swad.mp3","ضاد":"names/zwad.mp3","طوے":"names/toe.mp3","ظوے":"names/zoe.mp3","ذال":"names/zal.mp3","ہمزہ":"names/hamza.mp3","حے":"names/bari_he.mp3","چھوٹی ہے":"names/he.mp3","طوئے":"names/toe.mp3","ظوئے":"names/zoe.mp3"};
+function normalizeUrAudio(t){return String(t).normalize("NFC").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').trim();}
+let gardenAudio=null;
+function clipFor(t){return window.mahbirUrduClips?.[urAudioMap[normalizeUrAudio(t)]]||null;}
+function stopGardenAudio(){if(gardenAudio){gardenAudio.pause();gardenAudio=null;}}
 function speakUr(urdu,roman,hindi){
+ if(!soundEnabled)return;
+ stopReading();
+ const clip=clipFor(urdu);
+ if(clip){const a=new Audio('data:audio/mpeg;base64,'+clip);gardenAudio=a; a.play().catch(()=>{if(gardenAudio!==a)return;gardenAudio=null;speakUrFallback(urdu,roman,hindi);});return;}
+ speakUrFallback(urdu,roman,hindi);
+}
+function speakUrFallback(urdu,roman,hindi){
  if(!soundEnabled||!('speechSynthesis' in window))return;
  stopReading();
  const voices=speechSynthesis.getVoices();
@@ -1420,16 +1494,15 @@ function showUr(row,play){
  gardenEl('ur-example').classList.toggle('ur-script',isLetter);
  gardenEl('ur-word').textContent=row[2];gardenEl('ur-roman').textContent=row[3];
  gardenEl('ur-example-roman').textContent=isLetter?row[6]:'';
+ gardenEl('ur-word-audio').hidden=!isLetter;
+ gardenEl('ur-card-audio-status').textContent=clipFor(row[2])?'✓ Recorded Urdu audio':'Device voice';
  if(play)hearUr();
 }
-function hearUr(){
- if(!urCard)return;let r=urCard;
- if(urMode==='letters')speakUr(r[2]+'۔ '+r[5],r[3]+'. '+r[6],r[4]+'। '+r[8]);
- else speakUr(r[2],r[3],r[4]);
-}
+function hearUr(){if(!urCard)return;let r=urCard;speakUr(r[2],r[3],r[4]);}
+function hearUrExample(){if(urCard&&urMode==='letters')speakUr(urCard[5],urCard[6],urCard[8]);}
 function urStep(n){const p=currentUrPool(),i=p.indexOf(urCard);showUr(p[(i+n+p.length)%p.length],true);gardenRecord('Urdu','learn');}
 function beginUrQuiz(){
- urPlaying=true;urAnswered=false;gardenEl('ur-explore').hidden=true;gardenEl('ur-quiz').hidden=false;
+ urPlaying=true;urAnswered=false;gardenEl('ur-categories').hidden=true;gardenEl('ur-explore').hidden=true;gardenEl('ur-quiz').hidden=false;
  const pool=currentUrPool();let row=pick(pool);if(urRound&&pool.length>1&&row===urRound)row=pick(pool.filter(x=>x!==row));urRound=row;
  const isLetter=urMode==='letters',isNum=urMode==='numbers';
  gardenEl('ur-question').textContent=isLetter?'Listen and find the letter':isNum?'Listen and find the number':'Listen and find the picture';
